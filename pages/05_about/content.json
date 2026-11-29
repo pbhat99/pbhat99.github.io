@@ -5,14 +5,15 @@
   "name": "Prasannakumar T Bhat",
   "designation": "Visual Effects Compositor",
   "experience": "",
-  "info": "For <strong>11+ years</strong>, I've been weaving magic with pixels in the world of visual effects. It's thrilling to take raw footage, images, and 3D elements, and mold them into the final image that graces the big screen or TV. Seeing my work come to life is an unparalleled reward!\n\nI'm a relentless explorer, always pushing the boundaries of what's possible with the latest software in <strong>feature films, commercials, and TV projects</strong>.\n\nMy passion for innovation extends beyond the screen. In my spare time, I delve into research, <strong>crafting tools and automating tasks with scripts</strong>. With deep expertise in compositing, I'm currently bringing my vision to life as a <strong>Compositing Artist at DNEG</strong>.",
-  "showreelTitle": "Showreel",
+  "info": "For <strong>11+ years</strong>, I've been weaving magic with pixels in the world of visual effects. It's thrilling to take raw footage, images, and 3D elements, and mold them into the final image that graces the big screen or TV. Seeing my work come to life is an unparalleled reward!\n\nI'm a relentless explorer, always pushing the boundaries of what's possible with the latest software in <strong>feature films, commercials, and TV projects</strong>.\n\nMy passion for innovation extends beyond the screen. In my spare time, I delve into research, <strong>crafting tools and automating tasks with scripts</strong>. With deep expertise in compositing, I'm currently bringing my vision to life as a <strong>Compositing Artist at ARC Creative</strong>.",
+  "showreelTitle": "Showreel 2026",
   "showreelLink": "https://vimeo.com/662339422",
   "infoBGopacity": 75,
   "contactInfoLines": [
     {
-      "label": "Phone",
+      "label": "Phone / Whatsapp",
       "value": "+91 9449267068"
+      "link": "wa.me/919449267068"
     },
     {
       "label": "Email",
@@ -26,11 +27,7 @@
     },
     {
       "label": "Location",
-      "value": "Bangalore, Karnataka, India - 581337"
-    },
-    {
-      "label": "Availability",
-      "value": "Open for Feature Film & Studio Compositing Roles"
+      "value": "Bangalore, Karnataka, India - 581049"
     }
   ],
   "overlayOpacity": 75
