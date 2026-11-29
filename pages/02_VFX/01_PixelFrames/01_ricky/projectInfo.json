@@ -1,11 +1,14 @@
 {
   "title": "Ricky",
-  "description": "Visual effects compositing, clean plate reconstruction, and integration for Ricky.",
+  "description": "Compositing, Match move, roto, prep and cleanup, motion graphics, modeling and lighting, etc",
   "category": "films",
-  "year": "2018 - 2023",
+  "year": "2015",
   "tags": [
     "Nuke",
-    "Maya"
+    "Maya",
+    "After effects", 
+    "Mocha", 
+    "PFTrack"
   ],
   "orientation": "horizontal"
 }
