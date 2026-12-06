@@ -12,8 +12,8 @@
   "contactInfoLines": [
     {
       "label": "Phone / Whatsapp",
-      "value": "+91 9449267068"
-      "link": "wa.me/919449267068"
+      "value": "+91 9449267068",
+      "link": "https://wa.me/919449267068"
     },
     {
       "label": "Email",

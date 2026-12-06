@@ -40,6 +40,14 @@ def slugify(text):
     return re.sub(r'[^a-z0-9]+', '-', str(text).lower()).strip('-')
 
 
+def strip_html_text(raw_html):
+    """Strip HTML tags and normalize whitespace for lightweight full-text indexing."""
+    if not raw_html:
+        return ""
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', str(raw_html)))
+    return " ".join(text.split())
+
+
 def format_title_from_filename(filename):
     name = os.path.splitext(filename)[0]
     name = re.sub(r'^[0-9]+[-_]', '', name)
@@ -60,7 +68,7 @@ def load_json(path, defaults=None):
             return data
         return loaded
     except Exception as e:
-        print(f"Notice reading {path}: {e}")
+        print(f"  [JSON Warning] Failed reading {path}: {e}")
         return data
 
 
@@ -308,10 +316,25 @@ def generate_nav_html(active_page="home"):
       </button>
 
       <ul class="nav-links">
+        <li class="nav-search-item" id="navSearchItem">
+          <div class="nav-search-wrap" id="navSearchWrap">
+            <button type="button" class="nav-search-btn{(" is-page-active" if active_page == "search" else "")}" id="navSearchToggle" aria-label="Search site" aria-expanded="false" aria-controls="navSearchInput" title="Search site (/)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+            <input type="search" class="nav-search-input" id="navSearchInput" placeholder="Search site..." aria-label="Search across the site" autocomplete="off" spellcheck="false" tabindex="-1">
+            <button type="button" class="nav-search-clear" id="navSearchClear" aria-label="Clear search" title="Clear" hidden>&times;</button>
+          </div>
+          <div class="nav-search-dropdown" id="navSearchDropdown" role="listbox" aria-label="Quick search results" hidden></div>
+        </li>
         {links_html}
+        <li class="nav-underline" role="presentation" aria-hidden="true"></li>
       </ul>
     </div>
-  </header>'''
+  </header>
+  <script>(function(){{try{{var d=document.documentElement,nav=document.querySelector('.nav-links'),ul=nav&&nav.querySelector('.nav-underline'),act=nav&&nav.querySelector('a.active');if(window.innerWidth>860&&getComputedStyle(d).overflowY==='hidden'){{var t=document.createElement('div');t.style.cssText='position:fixed;top:-9999px;width:100px;height:100px;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:transparent transparent;visibility:hidden;';d.appendChild(t);var sbw=t.offsetWidth-t.clientWidth;t.remove();if(sbw>0)d.style.setProperty('--sb-comp',sbw+'px');}}if(!nav||!ul||!act)return;d.classList.add('has-nav-underline');if(window.innerWidth>860){{d.classList.add('nav-underline-instant');var nr=nav.getBoundingClientRect(),ar=act.getBoundingClientRect(),x=ar.left-nr.left,w=ar.width;if(!('onpagereveal' in window)){{try{{var raw=sessionStorage.getItem('pm_nav_prev');if(raw){{var prev=JSON.parse(raw);if(prev&&typeof prev.x==='number'&&typeof prev.w==='number'&&prev.path!==location.pathname){{ul.dataset.targetX=x.toFixed(2);ul.dataset.targetW=w.toFixed(2);x=prev.x;w=prev.w;}}}}}}catch(_){{}}}}ul.style.setProperty('--nav-ul-x',x.toFixed(2)+'px');ul.style.setProperty('--nav-ul-w',w.toFixed(2)+'px');ul.style.opacity=w>0?'1':'0';}}}}catch(_){{}}}})();</script>'''
 
 
 BACK_TO_TOP_HTML = '''  <button type="button" id="back-to-top" class="back-to-top" aria-label="Jump to top" title="Jump to top">
@@ -355,10 +378,12 @@ def render_document(
     bg_overlay_html="",
     wrap_standard_main=True,
     include_back_to_top=True,
+    page_key=None,
 ):
     """Render shared HTML5 shell across all pages."""
     ga_head_tag, ga_body_tag = tracking_tags
     css_links = "\n".join(f'  <link rel="stylesheet" href="_engine/css/{s}">' for s in stylesheets)
+    resolved_page_key = page_key if page_key is not None else (nav_active or "")
 
     if wrap_standard_main:
         main_block = f'''  <main id="main-content" class="page-main">
@@ -375,6 +400,11 @@ def render_document(
     scripts_block = f"\n{body_scripts}" if body_scripts else ""
     back_to_top_block = f"\n{BACK_TO_TOP_HTML}" if include_back_to_top else ""
 
+    if nav_active == "home":
+        early_boot_js = "(function(){var d=document.documentElement;var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!('onpagereveal' in window))d.classList.add('fx-fallback-enter');var fromInternal=false;try{var visited=sessionStorage.getItem('pm_visited_site')==='1';var sameRef=false;try{sameRef=!!(document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname!==location.pathname);}catch(_){}fromInternal=visited||sameRef;sessionStorage.setItem('pm_visited_site','1');}catch(_){}if(rm||fromInternal)d.classList.add('home-skip-preloader');})();"
+    else:
+        early_boot_js = "(function(){var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!('onpagereveal' in window))d.classList.add('fx-fallback-enter');try{sessionStorage.setItem('pm_visited_site','1');}catch(_){}if(/[?&](filter|category|tag|year|month)=/i.test(location.search)){d.classList.add('fx-url-pending');setTimeout(function(){d.classList.remove('fx-url-pending');},1200);}})();"
+
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -385,10 +415,16 @@ def render_document(
   <meta name="description" content="{esc(meta_desc)}">
 {seo_meta}{extra_head_block}
   <link rel="icon" type="image/png" href="_engine/images/logo.png">
+  <link rel="preload" as="image" href="_engine/images/logo.png" fetchpriority="high">
+  <script>{early_boot_js}</script>
+  <script type="speculationrules">{{"prerender":[{{"where":{{"selector_matches":".nav-links > li > a, .btn-about"}},"eagerness":"conservative"}}],"prefetch":[{{"where":{{"selector_matches":".nav-links > li > a, .btn-about"}},"eagerness":"moderate"}}]}}</script>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-700.woff2" crossorigin>
   <link rel="stylesheet" href="_engine/css/fonts.css">
 {css_links}
 </head>
-<body>
+<body data-page="{esc(resolved_page_key)}">
 {ga_body_tag}
   <a href="#main-content" class="skip-link">Skip to main content</a>
 {bg_block}
@@ -493,7 +529,7 @@ def _ensure_resized_webp(src_path, out_webp, max_dim=900, quality=82):
 # ------------------------------------------------------------------------------
 # Page Builders
 # ------------------------------------------------------------------------------
-def build_home_page(tracking_tags, generate_thumbs=True):
+def build_home_page(tracking_tags, generate_thumbs=True, search_entries=None):
     home_dir = "pages/01_home"
     home_data = load_json(os.path.join(home_dir, "content.json"), {
         "designation": "Senior Visual Effects Compositor @ DNEG",
@@ -588,8 +624,8 @@ def build_home_page(tracking_tags, generate_thumbs=True):
     ) if home_bgs else ""
     overlay_html = f'<div class="home-bg-overlay" style="opacity: {home_alpha};"></div>' if home_bgs else ""
 
-    designation_html = f'<p class="hero-designation-plain">{esc(designation)}</p>' if designation else ""
-    tagline_html = f'<p class="hero-tagline-plain">"{esc(tagline)}"</p>' if tagline else ""
+    designation_html = f'<div class="hero-line-mask"><p class="hero-designation-plain">{esc(designation)}</p></div>' if designation else ""
+    tagline_html = f'<div class="hero-line-mask"><p class="hero-tagline-plain">"{esc(tagline)}"</p></div>' if tagline else ""
 
     home_desc = f"{fixed_name} - {designation}. {tagline}".strip()
     preload_tags = []
@@ -600,6 +636,9 @@ def build_home_page(tracking_tags, generate_thumbs=True):
             preload_tags.append(f'  <link rel="preload" as="image" href="{esc(quote_asset_url(mobile_bg0_url))}" fetchpriority="high" media="(max-width: 860px)">')
         else:
             preload_tags.append(f'  <link rel="preload" as="image" href="{esc(desktop_preload)}" fetchpriority="high">')
+    if tagline:
+        preload_tags.append('  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-italic-400.woff2" crossorigin>')
+    preload_tags.append('  <noscript><style>#home-preloader{display:none!important}.hero-name-main,.hero-designation-plain,.hero-tagline-plain,.hero-about-wrap{opacity:1!important;transform:none!important}</style></noscript>')
     extra_head = "\n".join(preload_tags + [PERSON_JSON_LD])
 
     main_html = f'''  <main id="main-content" class="home-fullscreen-container">
@@ -607,7 +646,9 @@ def build_home_page(tracking_tags, generate_thumbs=True):
     {overlay_html}
     <canvas id="bg-canvas"></canvas>
     <div class="home-center-stage">
-      <h1 class="hero-name-main">{fixed_name}</h1>
+      <div class="hero-line-mask">
+        <h1 class="hero-name-main">{fixed_name}</h1>
+      </div>
       {designation_html}
       {tagline_html}
       <div class="hero-about-wrap">
@@ -615,6 +656,18 @@ def build_home_page(tracking_tags, generate_thumbs=True):
       </div>
     </div>
   </main>'''
+
+    preloader_html = '''  <div id="home-preloader" class="home-preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-track" role="presentation">
+        <div class="preloader-fill" id="preloader-fill"></div>
+      </div>
+      <div class="preloader-meta">
+        <span class="preloader-status">Initializing Showcase</span>
+        <span class="preloader-pct" id="preloader-pct">00%</span>
+      </div>
+    </div>
+  </div>'''
 
     body_scripts = '''  <script type="module">
     import { initInteractiveBackground } from './_engine/js/interactive-bg.js';
@@ -636,6 +689,86 @@ def build_home_page(tracking_tags, generate_thumbs=True):
         }
       })
       .catch(() => {});
+
+    (function initHomeReveal() {
+      const preloader = document.getElementById('home-preloader');
+      const fill = document.getElementById('preloader-fill');
+      const pct = document.getElementById('preloader-pct');
+      const skipPreloader = document.documentElement.classList.contains('home-skip-preloader')
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!preloader || skipPreloader) {
+        document.body.classList.add('home-revealed');
+        if (preloader) preloader.remove();
+        return;
+      }
+
+      const startTime = performance.now();
+      const minDuration = 420;
+      const maxWait = 1400;
+      let assetsReady = false;
+      let revealed = false;
+      let currentProgress = 0;
+
+      const waitFonts = (document.fonts && document.fonts.ready)
+        ? document.fonts.ready.catch(() => {})
+        : Promise.resolve();
+
+      const firstImg = document.querySelector('.home-bg-slide[data-index="0"] .home-bg-slide-img');
+      const waitHeroImage = firstImg
+        ? (firstImg.complete
+            ? (typeof firstImg.decode === 'function' ? firstImg.decode().catch(() => {}) : Promise.resolve())
+            : new Promise((resolve) => {
+                firstImg.addEventListener('load', resolve, { once: true });
+                firstImg.addEventListener('error', resolve, { once: true });
+              }))
+        : Promise.resolve();
+
+      Promise.all([waitFonts, waitHeroImage]).then(() => {
+        assetsReady = true;
+      });
+
+      const safetyTimer = setTimeout(() => {
+        assetsReady = true;
+      }, maxWait);
+
+      function renderProgress(val) {
+        const clamped = Math.max(0, Math.min(100, Math.round(val)));
+        if (fill) fill.style.transform = `scaleX(${(clamped / 100).toFixed(4)})`;
+        if (pct) pct.textContent = `${String(clamped).padStart(2, '0')}%`;
+      }
+
+      function completeReveal() {
+        if (revealed) return;
+        revealed = true;
+        clearTimeout(safetyTimer);
+        renderProgress(100);
+        requestAnimationFrame(() => {
+          preloader.classList.add('is-closing');
+          document.body.classList.add('home-revealed');
+          setTimeout(() => {
+            if (preloader.parentNode) preloader.remove();
+          }, 700);
+        });
+      }
+
+      function tick(now) {
+        if (revealed) return;
+        const elapsed = now - startTime;
+        const target = assetsReady
+          ? Math.min(100, (elapsed / minDuration) * 100)
+          : Math.min(86, (elapsed / maxWait) * 86);
+        currentProgress += (target - currentProgress) * 0.24;
+        if (assetsReady && elapsed >= minDuration && currentProgress >= 97.5) {
+          completeReveal();
+          return;
+        }
+        renderProgress(currentProgress);
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
   </script>'''
 
     index_html = render_document(
@@ -645,6 +778,7 @@ def build_home_page(tracking_tags, generate_thumbs=True):
         nav_active="home",
         stylesheets=["main.css", "components.css", "home.css", "responsive.css"],
         main_html=main_html,
+        extra_body_html=preloader_html,
         tracking_tags=tracking_tags,
         extra_head=extra_head,
         body_scripts=body_scripts,
@@ -655,8 +789,24 @@ def build_home_page(tracking_tags, generate_thumbs=True):
         f.write(index_html)
     print("  -> Updated index.html")
 
+    if search_entries is not None:
+        search_entries.append({
+            "id": "home-overview",
+            "title": fixed_name,
+            "section": "Home",
+            "sectionKey": "home",
+            "subtitle": designation or "Portfolio Showcase",
+            "description": tagline or home_desc,
+            "tags": [t for t in (designation, "Portfolio", "Home") if t],
+            "keywords": "home landing showcase portfolio vfx compositor",
+            "body": f"{fixed_name} {designation} {tagline}".strip(),
+            "url": "index.html",
+            "thumb": home_bgs[0][1].split('?')[0] if home_bgs else "_engine/images/logo.png",
+            "hidden": False,
+        })
 
-def build_vfx_page(tracking_tags, generate_thumbs=True):
+
+def build_vfx_page(tracking_tags, generate_thumbs=True, search_entries=None):
     vfx_dir = "pages/02_VFX"
     vfx_thumbs_root = os.path.join("_engine", "thumbs", "vfx")
     vfx_content = load_json(os.path.join(vfx_dir, "content.json"), {
@@ -678,6 +828,7 @@ def build_vfx_page(tracking_tags, generate_thumbs=True):
     vfx_thumbs_updated = 0
     active_vfx_thumbs = set()
     all_categories = set()
+    used_proj_ids = set()
 
     for comp_idx, comp_folder in enumerate(company_subdirs):
         comp_path = os.path.join(vfx_dir, comp_folder)
@@ -766,7 +917,8 @@ def build_vfx_page(tracking_tags, generate_thumbs=True):
             p_title = proj_info.get("title") or format_title_from_filename(p_folder)
             p_desc = proj_info.get("description", "")
             p_category = (proj_info.get("category") or "commercials").strip().lower()
-            all_categories.add(p_category)
+            if p_category and p_category != "all":
+                all_categories.add(p_category)
             p_year = proj_info.get("year", "")
             p_orientation = str(proj_info.get("orientation", "horizontal")).lower()
             if p_orientation not in ("horizontal", "vertical", "square"):
@@ -774,7 +926,23 @@ def build_vfx_page(tracking_tags, generate_thumbs=True):
 
             p_link = (proj_info.get("link") or "").strip()
             if not p_link or p_link == "#":
-                p_link = f"https://www.google.com/search?q={urllib.parse.quote_plus(p_title)}"
+                cat_search_map = {
+                    "films": "film",
+                    "film": "film",
+                    "feature films": "film",
+                    "feature-films": "film",
+                    "movies": "movie",
+                    "series": "series",
+                    "commercials": "commercial",
+                    "commercial": "commercial",
+                    "music-videos": "music video",
+                    "music videos": "music video",
+                    "music video": "music video",
+                }
+                cat_key = p_category.replace("_", " ").strip()
+                search_cat = cat_search_map.get(cat_key, "" if cat_key in ("", "all", "other") else cat_key)
+                search_query = f"{p_title} - {search_cat}" if search_cat else p_title
+                p_link = f"https://www.google.com/search?q={urllib.parse.quote_plus(search_query)}"
 
             raw_tags = proj_info.get("tags") or proj_info.get("tools") or []
             p_tags = (
@@ -798,8 +966,16 @@ def build_vfx_page(tracking_tags, generate_thumbs=True):
                 if mobile_srcset else img_tag
             )
 
+            proj_anchor = f"proj-{comp_slug}-{slugify(p_folder) or f'item-{p_idx}'}"
+            if proj_anchor in used_proj_ids:
+                suffix = 2
+                while f"{proj_anchor}-{suffix}" in used_proj_ids:
+                    suffix += 1
+                proj_anchor = f"{proj_anchor}-{suffix}"
+            used_proj_ids.add(proj_anchor)
+
             tiles_html.append(f'''
-            <article class="project-tile aspect-{p_orientation}" data-category="{esc(p_category)}" data-tags="{tags_csv}">
+            <article id="{esc(proj_anchor)}" class="project-tile aspect-{p_orientation}" data-category="{esc(p_category)}" data-tags="{tags_csv}">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 {media_html}
@@ -817,6 +993,21 @@ def build_vfx_page(tracking_tags, generate_thumbs=True):
                 </div>
               </div>
             </article>''')
+            if search_entries is not None:
+                search_entries.append({
+                    "id": f"vfx-{comp_slug}-{slugify(p_folder)}",
+                    "title": p_title,
+                    "section": "VFX",
+                    "sectionKey": "vfx",
+                    "subtitle": " · ".join(x for x in (company_name, cat_label, p_year) if x),
+                    "description": p_desc or f"{cat_label} project at {company_name}",
+                    "tags": p_tags + ([cat_label] if cat_label else []),
+                    "keywords": f"vfx {company_name} {p_category} {p_year} {' '.join(p_tags)}",
+                    "body": f"{p_title} {company_name} {cat_label} {p_year} {p_desc}",
+                    "url": f"vfx.html?filter={urllib.parse.quote(p_category)}#{proj_anchor}",
+                    "thumb": mobile_thumb_rel or proj_img_path,
+                    "hidden": False,
+                })
             total_projects_count += 1
 
         meta_items = []
@@ -832,6 +1023,22 @@ def build_vfx_page(tracking_tags, generate_thumbs=True):
             f'\n          <img src="{esc(banner_path)}" alt="{esc(company_name)} Logo" class="company-banner-logo-img" loading="{"eager" if comp_idx == 0 else "lazy"}" decoding="async">'
             f'\n        </a>'
         ) if banner_path else ''
+
+        if search_entries is not None:
+            search_entries.append({
+                "id": f"vfx-company-{comp_slug}",
+                "title": company_name,
+                "section": "VFX",
+                "sectionKey": "vfx",
+                "subtitle": " · ".join(x for x in ("Studio", comp_designation, comp_period) if x),
+                "description": comp_description or f"{company_name} VFX works",
+                "tags": [x for x in ("Studio", comp_designation) if x],
+                "keywords": f"studio company vfx {company_name} {comp_period} {comp_designation}",
+                "body": f"{company_name} {comp_designation} {comp_period} {comp_description}",
+                "url": f"vfx.html#{comp_slug}",
+                "thumb": banner_path or "",
+                "hidden": False,
+            })
 
         company_sections_html.append(f'''
         <section class="company-section" id="{comp_slug}" data-company="{comp_slug}">
@@ -919,7 +1126,7 @@ def build_vfx_page(tracking_tags, generate_thumbs=True):
     print(f"  -> Updated vfx.html ({len(company_subdirs)} companies, {total_projects_count} projects)")
 
 
-def build_photography_page(tracking_tags, generate_thumbs=True):
+def build_photography_page(tracking_tags, generate_thumbs=True, search_entries=None):
     from PIL import Image
 
     photo_dir = "pages/04_photography"
@@ -1015,7 +1222,7 @@ def build_photography_page(tracking_tags, generate_thumbs=True):
               </div>''' if kind == "panos" else ""
 
         html_chunk = f'''
-        <div class="waterfall-item" data-type="{kind}" data-aspect="{asp}" style="--aspect: {asp};">
+        <div id="media-{esc(item['id'])}" class="waterfall-item" data-type="{kind}" data-aspect="{asp}" style="--aspect: {asp};">
           <article class="project-tile {tile_cls}" {data_idx_attr} tabindex="0" role="button" aria-label="{esc(item['title'])}" title="{esc(item['title'])}" style="--aspect: {asp}; aspect-ratio: {asp};">
             <div class="tile-circling-border" aria-hidden="true"></div>
             <div class="tile-inner" style="aspect-ratio: {asp};">
@@ -1094,7 +1301,7 @@ def build_photography_page(tracking_tags, generate_thumbs=True):
       <button type="button" class="viewer-side-arrow viewer-prev-arrow" onclick="navPhotoViewer(-1)" aria-label="Previous photo" title="Previous photo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
-      <div class="viewer-img-container"><img id="photoViewerImg" src="" alt="Photo" class="viewer-main-img"></div>
+      <div class="viewer-img-container"><img id="photoViewerImg" alt="Photo" class="viewer-main-img"></div>
       <button type="button" class="viewer-side-arrow viewer-next-arrow" onclick="navPhotoViewer(1)" aria-label="Next photo" title="Next photo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
@@ -1157,8 +1364,40 @@ def build_photography_page(tracking_tags, generate_thumbs=True):
         f.write(photography_html)
     print(f"  -> Updated photography.html ({len(photos_list)} stills, {len(panos_list)} 360 panos)")
 
+    if search_entries is not None:
+        for p_item in photos_list:
+            search_entries.append({
+                "id": f"photo-{p_item['id']}",
+                "title": p_item["title"],
+                "section": "Photography",
+                "sectionKey": "photography",
+                "subtitle": f"Still Photography · {p_item['width']}×{p_item['height']}",
+                "description": photo_desc or "High-resolution photography gallery",
+                "tags": ["Photography", "Still"],
+                "keywords": f"photography photo still {p_item['filename']}",
+                "body": f"{p_item['title']} {p_item['filename']} {photo_title}",
+                "url": f"photography.html?filter=photos&open={urllib.parse.quote(p_item['id'])}",
+                "thumb": p_item.get("thumb") or p_item["webp"],
+                "hidden": False,
+            })
+        for p_item in panos_list:
+            search_entries.append({
+                "id": f"pano-{p_item['id']}",
+                "title": p_item["title"],
+                "section": "Photography",
+                "sectionKey": "photography",
+                "subtitle": f"360° Interactive Photosphere · {p_item['width']}×{p_item['height']}",
+                "description": "360° Interactive Panorama Capture",
+                "tags": ["360 Panorama", "Photosphere", "Photography"],
+                "keywords": f"360 panorama photosphere hdri {p_item['filename']}",
+                "body": f"{p_item['title']} {p_item['filename']} 360 panorama photosphere",
+                "url": f"photography.html?filter=panos&open={urllib.parse.quote(p_item['id'])}",
+                "thumb": p_item.get("thumb") or p_item["webp"],
+                "hidden": False,
+            })
 
-def build_about_page(tracking_tags):
+
+def build_about_page(tracking_tags, search_entries=None):
     about_dir = "pages/05_about" if os.path.exists("pages/05_about") else "pages/05_about-me"
     about_bg_img_html, about_bg_overlay_html, _, _ = get_page_background_and_overlay(about_dir)
 
@@ -1203,12 +1442,14 @@ def build_about_page(tracking_tags):
     # Known Tools strip
     known_tools_dir = os.path.join(about_dir, "knownTools")
     tools_cards_html = []
+    known_tool_names = []
     if os.path.exists(known_tools_dir):
         tool_files = sorted(f for f in os.listdir(known_tools_dir) if os.path.splitext(f)[1].lower() in DISPLAY_IMG_EXTS)
         for tf in tool_files:
             tf_path = f"{known_tools_dir}/{tf}".replace("\\", "/")
             raw_name = os.path.splitext(tf)[0]
             tool_name = re.sub(r'^\d+[\s_-]*', '', raw_name).replace('_', ' ').replace('-', ' ').title()
+            known_tool_names.append(tool_name)
             tools_cards_html.append(f'''
           <div class="known-tool-card" title="{esc(tool_name)}">
             <img src="{esc(tf_path)}" alt="{esc(tool_name)}" class="known-tool-img" loading="lazy" decoding="async">
@@ -1229,7 +1470,7 @@ def build_about_page(tracking_tags):
         else:
             tool_gap, tool_pad = "clamp(4px, 0.8vw, 8px)", "4px"
         tools_section_html = f'''
-      <section class="known-tools-section">
+      <section id="about-tools" class="known-tools-section">
         <div class="known-tools-strip" style="--tool-count: {num_tools}; --tool-gap: {tool_gap}; --tool-pad: {tool_pad};">
           {"".join(tools_cards_html)}
         </div>
@@ -1255,7 +1496,7 @@ def build_about_page(tracking_tags):
         if embed_src:
             video_header_html = f'<div class="about-video-header"><h2 class="about-video-heading">{esc(showreel_title)}</h2></div>' if showreel_title else ""
             showreel_section_html = f'''
-      <section class="about-video-card" style="--info-bg: {info_bg_rgba};">
+      <section id="about-showreel" class="about-video-card" style="--info-bg: {info_bg_rgba};">
         {video_header_html}
         <div class="about-video-container">
           <iframe src="{esc(embed_src)}" allow="{allow_attr}" allowfullscreen loading="lazy" title="{esc(showreel_title or 'VFX Showreel')} - {esc(name)}"></iframe>
@@ -1265,14 +1506,19 @@ def build_about_page(tracking_tags):
     # Contact lines
     contact_lines_data = about_data.get("contactInfoLines") or about_data.get("contactLines") or about_data.get("infoLines")
     contact_lines_html = []
+    contact_texts = []
     if isinstance(contact_lines_data, list):
         for item in contact_lines_data:
             if isinstance(item, dict):
                 label = str(item.get("label") or item.get("key") or "")
                 val = str(item.get("value") or item.get("text") or item.get("val") or "")
                 link = str(item.get("link") or item.get("url") or "")
+                if label or val:
+                    contact_texts.append(f"{label}: {val}".strip(": "))
                 label_html = f'<span class="contact-line-label">{esc(label)}:</span>' if label else ''
                 if link:
+                    if not link.startswith(('http://', 'https://', 'mailto:', 'tel:', '/')):
+                        link = f"https://{link.lstrip('/')}"
                     val_html = f'<a href="{esc(link)}" target="_blank" rel="noopener noreferrer">{esc(val)}</a>'
                 elif '@' in val and not val.startswith('http'):
                     val_html = f'<a href="mailto:{esc(val)}">{esc(val)}</a>'
@@ -1280,6 +1526,7 @@ def build_about_page(tracking_tags):
                     val_html = f'<strong>{esc(val)}</strong>' if 'phone' in label.lower() else esc(val)
                 contact_lines_html.append(f'<div class="contact-line-item">{label_html}<span class="contact-line-val">{val_html}</span></div>')
             elif isinstance(item, str) and item.strip():
+                contact_texts.append(item.strip())
                 contact_lines_html.append(f'<div class="contact-line-item"><span class="contact-line-val">{esc(item.strip())}</span></div>')
 
     contact_img_path = find_first_existing(about_dir, ["contact.webp", "contact.jpg", "contact.png", "contact.jpeg"])
@@ -1289,6 +1536,7 @@ def build_about_page(tracking_tags):
 
     # Social Media Tiles
     social_tiles_html = []
+    social_names = []
     social_folder = next((os.path.join(about_dir, d) for d in ("social", "socialMedia") if os.path.isdir(os.path.join(about_dir, d))), None)
     if social_folder:
         social_json = next((os.path.join(social_folder, j) for j in ("social.json", "socialMedia.json", "links.json") if os.path.exists(os.path.join(social_folder, j))), None)
@@ -1305,6 +1553,7 @@ def build_about_page(tracking_tags):
                 resolved_img = next((f"{img_base}{ext}" for ext in (".webp", ".png", ".jpg", ".jpeg") if os.path.exists(os.path.join(social_folder, f"{img_base}{ext}"))), img_name)
                 if os.path.exists(os.path.join(social_folder, resolved_img)):
                     s_img_path = f"{social_folder}/{resolved_img}".replace("\\", "/")
+                    social_names.append(s_name)
                     social_tiles_html.append(f'''
             <a href="{esc(s_link)}" target="_blank" rel="noopener noreferrer" class="social-tile" title="{esc(s_name)}">
               <img src="{esc(s_img_path)}" alt="{esc(s_name)}" class="social-icon-img" loading="lazy" decoding="async">
@@ -1333,7 +1582,7 @@ def build_about_page(tracking_tags):
           </div>
         </div>
 
-        <div class="about-bio-col" style="--info-bg: {info_bg_rgba};">
+        <div id="about-profile" class="about-bio-col" style="--info-bg: {info_bg_rgba};">
           <div class="about-bio-top">
             <h1 class="about-name">{esc(name)}</h1>
             <div class="about-role-strip">{meta_role}</div>
@@ -1391,8 +1640,70 @@ def build_about_page(tracking_tags):
     with open("about-me.html", "w", encoding="utf-8") as f:
         f.write(about_redirect_html)
 
+    if search_entries is not None:
+        bio_plain = strip_html_text(paragraphs_html)
+        search_entries.append({
+            "id": "about-profile",
+            "title": f"{name} — About & Bio",
+            "section": "About",
+            "sectionKey": "about",
+            "subtitle": f"{designation} · {experience}".strip(" ·"),
+            "description": bio_plain[:220] + ("..." if len(bio_plain) > 220 else ""),
+            "tags": ["Bio", "Resume", "Cover Letter"],
+            "keywords": f"about biography profile resume cover letter {' '.join(social_names)}",
+            "body": bio_plain,
+            "url": "about.html#about-profile",
+            "thumb": profile_img,
+            "hidden": False,
+        })
+        if known_tool_names:
+            search_entries.append({
+                "id": "about-tools",
+                "title": "Known Tools & Software Expertise",
+                "section": "About",
+                "sectionKey": "about",
+                "subtitle": ", ".join(known_tool_names),
+                "description": f"Software and pipeline tools: {', '.join(known_tool_names)}",
+                "tags": known_tool_names,
+                "keywords": f"tools software pipeline expertise {' '.join(known_tool_names)}",
+                "body": " ".join(known_tool_names),
+                "url": "about.html#about-tools",
+                "thumb": profile_img,
+                "hidden": False,
+            })
+        if showreel_section_html:
+            search_entries.append({
+                "id": "about-showreel",
+                "title": showreel_title or "VFX Compositing Showreel",
+                "section": "About",
+                "sectionKey": "about",
+                "subtitle": f"{name} · Video Showreel",
+                "description": f"Watch {showreel_title or 'VFX Showreel'} by {name}",
+                "tags": ["Showreel", "Video", "VFX Reel"],
+                "keywords": f"showreel demo reel video vimeo youtube {showreel_title}",
+                "body": f"{showreel_title} {name} showreel",
+                "url": "about.html#about-showreel",
+                "thumb": profile_img,
+                "hidden": False,
+            })
+        if contact_texts or social_names:
+            search_entries.append({
+                "id": "about-contact",
+                "title": "Contact Information & Social Links",
+                "section": "About",
+                "sectionKey": "about",
+                "subtitle": f"{name} · Contact & Social",
+                "description": " | ".join(contact_texts) if contact_texts else ", ".join(social_names),
+                "tags": social_names + ["Contact", "Resume", "Cover Letter"],
+                "keywords": f"contact email phone whatsapp social {' '.join(contact_texts)} {' '.join(social_names)}",
+                "body": " ".join(contact_texts + social_names),
+                "url": "about.html#contact",
+                "thumb": contact_img_path or profile_img,
+                "hidden": False,
+            })
 
-def build_ai_comfy_page(tracking_tags):
+
+def build_ai_comfy_page(tracking_tags, search_entries=None):
     ai_dir = "pages/03_ai-comfy"
     ai_bg_img_html, ai_bg_overlay_html, _, _ = get_page_background_and_overlay(ai_dir)
 
@@ -1407,6 +1718,50 @@ def build_ai_comfy_page(tracking_tags):
     if not os.path.exists(workflow_img):
         workflow_img = "pages/03_ai-comfy/workflows/comfyui-production-pipeline.png"
 
+    workflows = [
+        {
+            "id": "ai-clean-plate-generator",
+            "badge": "PLATE INPAINTING",
+            "badge_alt": False,
+            "stack": "ComfyUI + LaMa",
+            "title": "Automated 4K Clean-Plate Generator",
+            "desc": "Converts roto tracking markers and harness wires into seamless 4K background textures without seam artifacts or optical degradation.",
+            "inputs": "Live Plate + Roto Matte",
+            "outputs": "16-bit Float EXR Clean Plate",
+            "io_labels": ("Inputs", "Outputs"),
+            "href": "blog.html#comfyui-portable-custom-nodes",
+            "cta": "Read Setup Tutorial",
+        },
+        {
+            "id": "ai-depth-relighting",
+            "badge": "RELIGHTING / COMP",
+            "badge_alt": True,
+            "stack": "Marigold + IC-Light",
+            "title": "Depth-Guided Shot Relighting",
+            "desc": "Derives photoreal metric depth maps and surface normals directly from 2D footage to cast directional rim lights, specular glints, and volume fog.",
+            "inputs": "Marigold Depth, IC-Light, VHS",
+            "outputs": "Normal Pass + Rim Key Light",
+            "io_labels": ("Nodes", "Outputs"),
+            "href": "blog.html#facefusion-windows-portable",
+            "cta": "View Implementation",
+        },
+    ]
+
+    workflows_html = "".join(f'''
+        <div class="ai-workflow-card" id="{esc(wf['id'])}">
+          <div class="ai-workflow-top">
+            <span class="ai-workflow-badge{(" badge-alt" if wf["badge_alt"] else "")}">{esc(wf["badge"])}</span>
+            <span class="ai-workflow-stack">{esc(wf["stack"])}</span>
+          </div>
+          <h3 class="ai-workflow-title">{esc(wf["title"])}</h3>
+          <p class="ai-workflow-desc">{esc(wf["desc"])}</p>
+          <div class="ai-workflow-io">
+            <div><strong>{esc(wf["io_labels"][0])}:</strong> {esc(wf["inputs"])}</div>
+            <div><strong>{esc(wf["io_labels"][1])}:</strong> {esc(wf["outputs"])}</div>
+          </div>
+          <a href="{esc(wf['href'])}" class="btn btn-secondary ai-workflow-btn"><span>{esc(wf["cta"])}</span></a>
+        </div>''' for wf in workflows)
+
     ai_page_title = str(ai_info.get("pageTitle", f"{ai_title} | Pra - Motions")).strip() or f"{ai_title} | Pra - Motions"
     ai_seo_desc = ai_desc or "ComfyUI pipelines, automated cleanup nodes, and custom AI VFX workflows."
 
@@ -1415,7 +1770,7 @@ def build_ai_comfy_page(tracking_tags):
         <p class="section-desc">{esc(ai_desc) or "&nbsp;"}</p>
       </div>
 
-      <div class="ai-graph-card">
+      <div class="ai-graph-card" id="ai-pipeline-graph">
         <div class="ai-graph-header">
           <span class="ai-graph-eyebrow">Production Workflow Graph</span>
           <h2 class="ai-graph-title">ComfyUI VFX Production Pipeline Graph</h2>
@@ -1427,34 +1782,7 @@ def build_ai_comfy_page(tracking_tags):
       </div>
 
       <h2 class="ai-section-heading">Production ComfyUI Workflows</h2>
-      <div class="ai-workflows-grid">
-        <div class="ai-workflow-card">
-          <div class="ai-workflow-top">
-            <span class="ai-workflow-badge">PLATE INPAINTING</span>
-            <span class="ai-workflow-stack">ComfyUI + LaMa</span>
-          </div>
-          <h3 class="ai-workflow-title">Automated 4K Clean-Plate Generator</h3>
-          <p class="ai-workflow-desc">Converts roto tracking markers and harness wires into seamless 4K background textures without seam artifacts or optical degradation.</p>
-          <div class="ai-workflow-io">
-            <div><strong>Inputs:</strong> Live Plate + Roto Matte</div>
-            <div><strong>Outputs:</strong> 16-bit Float EXR Clean Plate</div>
-          </div>
-          <a href="blog.html#comfyui-portable-custom-nodes" class="btn btn-secondary ai-workflow-btn"><span>Read Setup Tutorial</span></a>
-        </div>
-
-        <div class="ai-workflow-card">
-          <div class="ai-workflow-top">
-            <span class="ai-workflow-badge badge-alt">RELIGHTING / COMP</span>
-            <span class="ai-workflow-stack">Marigold + IC-Light</span>
-          </div>
-          <h3 class="ai-workflow-title">Depth-Guided Shot Relighting</h3>
-          <p class="ai-workflow-desc">Derives photoreal metric depth maps and surface normals directly from 2D footage to cast directional rim lights, specular glints, and volume fog.</p>
-          <div class="ai-workflow-io">
-            <div><strong>Nodes:</strong> Marigold Depth, IC-Light, VHS</div>
-            <div><strong>Outputs:</strong> Normal Pass + Rim Key Light</div>
-          </div>
-          <a href="blog.html#facefusion-windows-portable" class="btn btn-secondary ai-workflow-btn"><span>View Implementation</span></a>
-        </div>
+      <div class="ai-workflows-grid">{workflows_html}
       </div>'''
 
     body_scripts = '''  <script src="_engine/js/glightbox.min.js"></script>
@@ -1476,8 +1804,39 @@ def build_ai_comfy_page(tracking_tags):
         f.write(ai_html)
     print("  -> Updated ai-comfy.html")
 
+    if search_entries is not None:
+        search_entries.append({
+            "id": "ai-pipeline-graph",
+            "title": "ComfyUI VFX Production Pipeline Graph",
+            "section": "AI / Comfy",
+            "sectionKey": "ai-comfy",
+            "subtitle": ai_title,
+            "description": "Full interactive visual graph for ComfyUI VFX production workflows.",
+            "tags": ["ComfyUI", "AI", "Pipeline", "Workflow"],
+            "keywords": f"ai comfyui diffusion pipeline graph architecture {ai_desc}",
+            "body": f"{ai_title} {ai_desc} ComfyUI VFX Production Pipeline Graph",
+            "url": "ai-comfy.html#ai-pipeline-graph",
+            "thumb": workflow_img,
+            "hidden": False,
+        })
+        for wf in workflows:
+            search_entries.append({
+                "id": wf["id"],
+                "title": wf["title"],
+                "section": "AI / Comfy",
+                "sectionKey": "ai-comfy",
+                "subtitle": f"{wf['badge']} · {wf['stack']}",
+                "description": wf["desc"],
+                "tags": ["ComfyUI", "AI", wf["badge"], wf["stack"]],
+                "keywords": f"ai comfyui {wf['stack']} {wf['inputs']} {wf['outputs']}",
+                "body": f"{wf['title']} {wf['desc']} {wf['inputs']} {wf['outputs']}",
+                "url": f"ai-comfy.html#{wf['id']}",
+                "thumb": workflow_img,
+                "hidden": False,
+            })
 
-def build_blog_page(tracking_tags):
+
+def build_blog_page(tracking_tags, search_entries=None):
     blog_dir = "pages/06_blog"
     blog_bg_img_html, blog_bg_overlay_html, blog_resolved_bg, blog_overlay_alpha = get_page_background_and_overlay(blog_dir)
     reader_bg_html = (
@@ -1763,7 +2122,7 @@ def build_blog_page(tracking_tags):
             <div class="reader-tags" id="readerTags"></div>
           </header>
           <div class="reader-hero-image-wrap" id="readerHeroWrap">
-            <img id="readerHeroImg" src="" alt="Hero Image" class="reader-hero-img">
+            <img id="readerHeroImg" alt="Hero Image" class="reader-hero-img">
           </div>
           <div class="reader-body" id="readerBody"></div>
           <nav class="reader-footer-nav">
@@ -1819,8 +2178,28 @@ def build_blog_page(tracking_tags):
         f.write(blog_html)
     print(f"  -> Updated blog.html ({len(parsed_posts)} posts)")
 
+    if search_entries is not None:
+        for post in parsed_posts:
+            post_cat = post.get("category") or "General"
+            post_tags = [t for t in (post.get("tags") or []) if isinstance(t, str) and t.strip()]
+            body_text = strip_html_text(post.get("rendered_html", ""))
+            search_entries.append({
+                "id": f"blog-{post['id']}",
+                "title": post["title"],
+                "section": "Blog",
+                "sectionKey": "blog",
+                "subtitle": f"{post_cat} · {post['date']} · {post['readTime']}",
+                "description": post.get("subheading") or body_text[:180],
+                "tags": post_tags + ([post_cat] if post_cat not in post_tags else []),
+                "keywords": f"blog article guide {post_cat} {post['date']} {post.get('author', '')}",
+                "body": body_text,
+                "url": f"blog.html#{post['slug']}",
+                "thumb": post.get("thumbnail") or "",
+                "hidden": False,
+            })
 
-def build_resource_listing_page(page_id, dir_candidates, default_title, default_desc, tracking_tags):
+
+def build_resource_listing_page(page_id, dir_candidates, default_title, default_desc, tracking_tags, search_entries=None):
     """Build unlisted resource dashboard pages (more.html, extra.html) and subfolder redirects."""
     page_dir = next((c for c in dir_candidates if os.path.exists(c)), dir_candidates[0])
     bg_img_html, bg_overlay_html, _, _ = get_page_background_and_overlay(page_dir)
@@ -1847,6 +2226,7 @@ def build_resource_listing_page(page_id, dir_candidates, default_title, default_
                 break
 
     links_cards_html = []
+    indexed_links = []
     for item in useful_links_list:
         if not isinstance(item, dict):
             continue
@@ -1858,8 +2238,10 @@ def build_resource_listing_page(page_id, dir_candidates, default_title, default_
         if not l_desc and l_url.startswith("http"):
             l_desc = re.sub(r'^https?:\/\/(?:www\.)?', '', l_url).split('/')[0]
 
+        card_anchor = f"link-{slugify(l_name)}"
+        indexed_links.append((card_anchor, l_name, l_desc, l_url))
         links_cards_html.append(f'''
-          <a href="{esc(l_url)}" target="_blank" rel="noopener noreferrer" class="more-link-card" title="{esc(l_name)}">
+          <a href="{esc(l_url)}" id="{esc(card_anchor)}" target="_blank" rel="noopener noreferrer" class="more-link-card" title="{esc(l_name)}">
             <div class="more-link-content">
               <div class="more-link-icon-wrap" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1902,6 +2284,7 @@ def build_resource_listing_page(page_id, dir_candidates, default_title, default_
         return f"{b / 1024.0:.1f} GB"
 
     download_cards_html = []
+    indexed_downloads = []
     if os.path.exists(downloads_dir):
         raw_files = sorted(
             (f for f in os.listdir(downloads_dir) if not f.startswith(".") and os.path.isfile(os.path.join(downloads_dir, f))),
@@ -1924,8 +2307,10 @@ def build_resource_listing_page(page_id, dir_candidates, default_title, default_
             else:
                 badge_cls = "badge-other"
 
+            dl_anchor = f"dl-{slugify(fname)}"
+            indexed_downloads.append((dl_anchor, fname, badge_text, fsize_str, frel_path))
             download_cards_html.append(f'''
-          <div class="more-download-card">
+          <div class="more-download-card" id="{esc(dl_anchor)}">
             <div class="more-download-info-wrap">
               <span class="more-file-badge {badge_cls}">{badge_text}</span>
               <div class="more-download-text">
@@ -1965,6 +2350,7 @@ def build_resource_listing_page(page_id, dir_candidates, default_title, default_
         meta_desc=page_desc,
         seo_meta=get_seo_meta_tags(f"{page_id}.html", seo_page_title, page_desc, is_private=True),
         nav_active="",
+        page_key=page_id,
         stylesheets=["main.css", "components.css", "responsive.css"],
         main_html=main_html,
         tracking_tags=tracking_tags,
@@ -1975,6 +2361,54 @@ def build_resource_listing_page(page_id, dir_candidates, default_title, default_
     with open(f"{page_id}.html", "w", encoding="utf-8") as f:
         f.write(full_html)
     print(f"  -> Updated {page_id}.html")
+
+    if search_entries is not None:
+        sec_label = page_id.title()
+        search_entries.append({
+            "id": f"page-{page_id}",
+            "title": page_title,
+            "section": sec_label,
+            "sectionKey": page_id,
+            "subtitle": f"Hidden Page · {page_id}.html",
+            "description": page_desc,
+            "tags": ["Hidden Page", sec_label, links_title, downloads_title],
+            "keywords": f"hidden private resource utility {page_id} {page_title} {page_desc}",
+            "body": f"{page_title} {page_desc} {links_title} {downloads_title}",
+            "url": f"{page_id}.html",
+            "thumb": "",
+            "hidden": True,
+        })
+        for card_anchor, l_name, l_desc, l_url in indexed_links:
+            search_entries.append({
+                "id": f"{page_id}-{card_anchor}",
+                "title": l_name,
+                "section": sec_label,
+                "sectionKey": page_id,
+                "subtitle": f"{links_title} on {page_id}.html",
+                "description": l_desc or l_url,
+                "tags": ["Link", sec_label, "Hidden"],
+                "keywords": f"hidden link {page_id} {l_url} {l_name} {l_desc}",
+                "body": f"{l_name} {l_desc} {l_url}",
+                "url": f"{page_id}.html#{card_anchor}",
+                "thumb": "",
+                "hidden": True,
+            })
+        for dl_anchor, fname, badge_text, fsize_str, frel_path in indexed_downloads:
+            search_entries.append({
+                "id": f"{page_id}-{dl_anchor}",
+                "title": fname,
+                "section": sec_label,
+                "sectionKey": page_id,
+                "subtitle": f"Download ({badge_text} · {fsize_str}) on {page_id}.html",
+                "description": f"{downloads_title} file on {page_id}.html ({fsize_str})",
+                "tags": [badge_text, "Download", sec_label, "Hidden"],
+                "keywords": f"hidden download file {page_id} {fname} {badge_text}",
+                "body": f"{fname} {badge_text} {fsize_str} {downloads_title}",
+                "url": f"{page_id}.html#{dl_anchor}",
+                "downloadUrl": frel_path,
+                "thumb": "",
+                "hidden": True,
+            })
 
     os.makedirs(page_id, exist_ok=True)
     with open(f"{page_id}/index.html", "w", encoding="utf-8") as f:
@@ -2132,6 +2566,62 @@ def check_oversized_raster_assets(root_dir="pages", prompt_resize=False):
     return resized_any
 
 
+def build_search_page(tracking_tags, search_entries):
+    """Build dedicated search.html page and persist _engine/search-index.json."""
+    os.makedirs("_engine", exist_ok=True)
+    with open("_engine/search-index.json", "w", encoding="utf-8") as f:
+        json.dump(search_entries, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"  -> Updated _engine/search-index.json ({len(search_entries)} items across public & hidden pages)")
+
+    _, bg_overlay_html, _, _ = get_page_background_and_overlay("pages/02_VFX")
+    bg_img_html, bg_overlay_html, _, _ = get_page_background_and_overlay("pages/02_VFX")
+    main_html = '''      <div class="section-header">
+        <h1 class="section-title">Search Site</h1>
+        <p class="section-desc">Search across VFX projects, ComfyUI pipelines, photography, articles, about skills, and hidden resources.</p>
+      </div>
+
+      <section class="search-page-shell" aria-label="Site Search">
+        <form id="searchPageForm" class="search-hero-form" role="search">
+          <div class="search-hero-input-wrap">
+            <svg class="search-hero-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="searchPageInput" class="search-hero-input" placeholder="Search Nuke, ComfyUI, Panorama, Resume, Python..." aria-label="Search query" autocomplete="off" spellcheck="false" autofocus>
+            <button type="button" id="searchPageClear" class="search-hero-clear" aria-label="Clear search query" hidden>Clear</button>
+          </div>
+        </form>
+
+        <div class="filter-bar filter-bar-center search-filter-bar" id="searchSectionFilters" role="tablist" aria-label="Filter results by section"></div>
+
+        <div class="search-status-row" id="searchStatusRow"></div>
+        <div class="search-results-grid" id="searchResultsGrid"></div>
+      </section>'''
+
+    body_scripts = '''  <script type="module">
+    import './_engine/js/main.js';
+    import { initSearchPage } from './_engine/js/search.js';
+    initSearchPage();
+  </script>'''
+
+    search_html = render_document(
+        page_title="Search | Pra - Motions",
+        meta_desc="Search across all public and hidden sections of Pra - Motions.",
+        seo_meta='  <meta name="robots" content="noindex, follow">',
+        nav_active="search",
+        page_key="search",
+        stylesheets=["main.css", "components.css", "search.css", "responsive.css"],
+        main_html=main_html,
+        tracking_tags=tracking_tags,
+        body_scripts=body_scripts,
+        bg_img_html=bg_img_html,
+        bg_overlay_html=bg_overlay_html,
+    )
+    with open("search.html", "w", encoding="utf-8") as f:
+        f.write(search_html)
+    print("  -> Updated search.html")
+
+
 def sync_all(convert_webp=False, generate_thumbs=True, check_assets=False, prompt_resize=False):
     global _SITE_CONFIG_CACHE
     _SITE_CONFIG_CACHE = None
@@ -2146,18 +2636,20 @@ def sync_all(convert_webp=False, generate_thumbs=True, check_assets=False, promp
             generate_thumbs = True
 
     tracking_tags = get_tracking_tags()
-    build_home_page(tracking_tags, generate_thumbs=generate_thumbs)
-    build_vfx_page(tracking_tags, generate_thumbs=generate_thumbs)
-    build_photography_page(tracking_tags, generate_thumbs=generate_thumbs)
-    build_about_page(tracking_tags)
-    build_ai_comfy_page(tracking_tags)
-    build_blog_page(tracking_tags)
+    search_entries = []
+    build_home_page(tracking_tags, generate_thumbs=generate_thumbs, search_entries=search_entries)
+    build_vfx_page(tracking_tags, generate_thumbs=generate_thumbs, search_entries=search_entries)
+    build_photography_page(tracking_tags, generate_thumbs=generate_thumbs, search_entries=search_entries)
+    build_about_page(tracking_tags, search_entries=search_entries)
+    build_ai_comfy_page(tracking_tags, search_entries=search_entries)
+    build_blog_page(tracking_tags, search_entries=search_entries)
     build_resource_listing_page(
         page_id="more",
         dir_candidates=["pages/07_more", "pages/more"],
         default_title="More & Resources",
         default_desc="Direct downloads, project files, and curated links.",
         tracking_tags=tracking_tags,
+        search_entries=search_entries,
     )
     build_resource_listing_page(
         page_id="extra",
@@ -2165,7 +2657,9 @@ def sync_all(convert_webp=False, generate_thumbs=True, check_assets=False, promp
         default_title="Extra & Utilities",
         default_desc="Additional utilities, downloadable packages, and curated links.",
         tracking_tags=tracking_tags,
+        search_entries=search_entries,
     )
+    build_search_page(tracking_tags, search_entries)
     generate_sitemap_and_robots()
     print("\nSUCCESS: All pages synchronized cleanly!")
 

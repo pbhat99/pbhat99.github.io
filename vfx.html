@@ -51,18 +51,24 @@
   }
   </script>
   <link rel="icon" type="image/png" href="_engine/images/logo.png">
+  <link rel="preload" as="image" href="_engine/images/logo.png" fetchpriority="high">
+  <script>(function(){var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!('onpagereveal' in window))d.classList.add('fx-fallback-enter');try{sessionStorage.setItem('pm_visited_site','1');}catch(_){}if(/[?&](filter|category|tag|year|month)=/i.test(location.search)){d.classList.add('fx-url-pending');setTimeout(function(){d.classList.remove('fx-url-pending');},1200);}})();</script>
+  <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".nav-links > li > a, .btn-about"},"eagerness":"conservative"}],"prefetch":[{"where":{"selector_matches":".nav-links > li > a, .btn-about"},"eagerness":"moderate"}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-700.woff2" crossorigin>
   <link rel="stylesheet" href="_engine/css/fonts.css">
   <link rel="stylesheet" href="_engine/css/main.css">
   <link rel="stylesheet" href="_engine/css/components.css">
   <link rel="stylesheet" href="_engine/css/responsive.css">
 </head>
-<body>
+<body data-page="vfx">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZLPRH6G"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div class="site-bg-image" style="background-image: url('pages/02_VFX/background.webp?v=1794671480');"></div>
+  <div class="site-bg-image" style="background-image: url('pages/02_VFX/background.webp?v=1796535946');"></div>
   <div class="site-bg-overlay" style="opacity: 0.6;"></div>
 
   <header class="site-header">
@@ -77,16 +83,31 @@
       </button>
 
       <ul class="nav-links">
+        <li class="nav-search-item" id="navSearchItem">
+          <div class="nav-search-wrap" id="navSearchWrap">
+            <button type="button" class="nav-search-btn" id="navSearchToggle" aria-label="Search site" aria-expanded="false" aria-controls="navSearchInput" title="Search site (/)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+            <input type="search" class="nav-search-input" id="navSearchInput" placeholder="Search site..." aria-label="Search across the site" autocomplete="off" spellcheck="false" tabindex="-1">
+            <button type="button" class="nav-search-clear" id="navSearchClear" aria-label="Clear search" title="Clear" hidden>&times;</button>
+          </div>
+          <div class="nav-search-dropdown" id="navSearchDropdown" role="listbox" aria-label="Quick search results" hidden></div>
+        </li>
         <li><a href="index.html">Home</a></li><li><a href="vfx.html" class="active">VFX</a></li><li><a href="ai-comfy.html">AI / Comfy</a></li><li><a href="photography.html">Photography</a></li><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li>
+        <li class="nav-underline" role="presentation" aria-hidden="true"></li>
       </ul>
     </div>
   </header>
+  <script>(function(){try{var d=document.documentElement,nav=document.querySelector('.nav-links'),ul=nav&&nav.querySelector('.nav-underline'),act=nav&&nav.querySelector('a.active');if(window.innerWidth>860&&getComputedStyle(d).overflowY==='hidden'){var t=document.createElement('div');t.style.cssText='position:fixed;top:-9999px;width:100px;height:100px;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:transparent transparent;visibility:hidden;';d.appendChild(t);var sbw=t.offsetWidth-t.clientWidth;t.remove();if(sbw>0)d.style.setProperty('--sb-comp',sbw+'px');}if(!nav||!ul||!act)return;d.classList.add('has-nav-underline');if(window.innerWidth>860){d.classList.add('nav-underline-instant');var nr=nav.getBoundingClientRect(),ar=act.getBoundingClientRect(),x=ar.left-nr.left,w=ar.width;if(!('onpagereveal' in window)){try{var raw=sessionStorage.getItem('pm_nav_prev');if(raw){var prev=JSON.parse(raw);if(prev&&typeof prev.x==='number'&&typeof prev.w==='number'&&prev.path!==location.pathname){ul.dataset.targetX=x.toFixed(2);ul.dataset.targetW=w.toFixed(2);x=prev.x;w=prev.w;}}}catch(_){}}ul.style.setProperty('--nav-ul-x',x.toFixed(2)+'px');ul.style.setProperty('--nav-ul-w',w.toFixed(2)+'px');ul.style.opacity=w>0?'1':'0';}}catch(_){}})();</script>
 
   <main id="main-content" class="page-main">
     <div class="container-wide">
       <div class="section-header">
-        <h1 class="section-title">VFX &amp; Compositing</h1>
-        <p class="section-desc">Production shots, feature film breakdowns, and commercials across world-class visual effects studios.</p>
+        <h1 class="section-title">VFX &amp; Compositing Works</h1>
+        <p class="section-desc">All the projects I have worked on listed below</p>
       </div>
       <div class="filter-bar filter-bar-center">
         <button type="button" class="filter-btn active" data-filter="all">All</button><button type="button" class="filter-btn" data-filter="commercials">Commercials</button><button type="button" class="filter-btn" data-filter="films">Films</button><button type="button" class="filter-btn" data-filter="series">Series</button><button type="button" class="filter-btn" data-filter="music-videos">Music Videos</button>
@@ -98,8 +119,8 @@
           <div class="company-banner-strip" style="background-color: #555555;">
             <div class="company-banner-info">
               <h2 class="company-banner-heading">ARC Creative</h2>
-              <div class="company-banner-meta"><span class="company-banner-period">Jan-2014 to Jan-2017</span><span class="company-banner-sep"> - </span><span class="company-banner-designation">Compositing Artist</span></div>
-              <div class="company-banner-desc">Advertising andd music videos</div>
+              <div class="company-banner-meta"><span class="company-banner-period">Dec-2026 to Current</span><span class="company-banner-sep"> - </span><span class="company-banner-designation">Compositing Artist</span></div>
+              <div class="company-banner-desc">Commercials, Series and music videos</div>
             </div>
         <a href="https://arc-creative.us/" target="_blank" rel="noopener noreferrer" class="company-banner-logo-wrap is-clickable" title="Visit ARC Creative">
           <img src="pages/02_VFX/06_ARC Creative/banner_ARC.webp" alt="ARC Creative Logo" class="company-banner-logo-img" loading="eager" decoding="async">
@@ -107,7 +128,7 @@
           </div>
           <div class="company-project-grid">
             
-            <article class="project-tile aspect-square" data-category="commercials" data-tags="Nuke,Mocha,Blender,ComfyUI,Other">
+            <article id="proj-06-arc-creative-01-placeholder" class="project-tile aspect-square" data-category="commercials" data-tags="Nuke,Mocha,Blender,ComfyUI,Other">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -134,8 +155,8 @@
           <div class="company-banner-strip" style="background-color: #000000;">
             <div class="company-banner-info">
               <h2 class="company-banner-heading">zebuFX</h2>
-              <div class="company-banner-meta"><span class="company-banner-period">Feb-2026 to Nov-2026</span><span class="company-banner-sep"> - </span><span class="company-banner-designation">Compositing Artist / Lead</span></div>
-              <div class="company-banner-desc">Kannada feature film visual effects, live plate integration, wire removals, set extensions, and CG compositing.</div>
+              <div class="company-banner-meta"><span class="company-banner-period">Feb-2026 to Nov-2026</span><span class="company-banner-sep"> - </span><span class="company-banner-designation">Compositing Artist (TD)</span></div>
+              <div class="company-banner-desc">Series, Films and Pipeline technical development</div>
             </div>
         <a href="https://zebufx.com/" target="_blank" rel="noopener noreferrer" class="company-banner-logo-wrap is-clickable" title="Visit zebuFX">
           <img src="pages/02_VFX/05_ZebuFX/banner_Zebu.webp" alt="zebuFX Logo" class="company-banner-logo-img" loading="lazy" decoding="async">
@@ -143,28 +164,28 @@
           </div>
           <div class="company-project-grid">
             
-            <article class="project-tile aspect-vertical" data-category="series" data-tags="Nuke,Mocha,Blender,ComfyUI,Other">
+            <article id="proj-05-zebufx-02-raaka" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha,Blender,ComfyUI,Other">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
                   <source media="(max-width: 860px)" srcset="_engine/thumbs/vfx/05_ZebuFX/02_Raaka/raaka.webp">
-                  <img src="pages/02_VFX/05_ZebuFX/02_Raaka/raaka.webp" alt="Operation Safed Sagar" class="tile-img" loading="lazy" decoding="async">
+                  <img src="pages/02_VFX/05_ZebuFX/02_Raaka/raaka.webp" alt="Raaka" class="tile-img" loading="lazy" decoding="async">
                 </picture>
-                <button type="button" class="tile-category-pill" data-filter-category="series" title="Filter by Series">Series</button>
-                <a href="https://www.netflix.com/in/title/81616273" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Operation Safed Sagar">more...</a>
+                <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
+                <a href="https://www.google.com/search?q=Raaka+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Raaka">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
-                      <span>Operation Safed Sagar</span>
+                      <span>Raaka</span>
                       <span class="tile-year">2026</span>
                     </h3>
-                    <p class="tile-desc">A squadron of air force pilots strives to overcome various challenges and push their limits to make a dangerous mission successful.</p>
+                    <p class="tile-desc">workflow setup and teaser shot compositing work</p>
                     <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Mocha">Mocha</button><button type="button" class="tile-tag" data-tag="Blender">Blender</button><button type="button" class="tile-tag" data-tag="ComfyUI">ComfyUI</button><button type="button" class="tile-tag" data-tag="Other">Other</button></div>
                   </div>
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="series" data-tags="Nuke,Mocha,Blender,ComfyUI,Other">
+            <article id="proj-05-zebufx-01-operation-safed-sagar" class="project-tile aspect-vertical" data-category="series" data-tags="Nuke,Mocha,Blender,ComfyUI,Other">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -185,14 +206,14 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,python,vibecoding">
+            <article id="proj-05-zebufx-00-pipeline" class="project-tile aspect-vertical" data-category="all" data-tags="Nuke,python,vibecoding">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
-                  <source media="(max-width: 860px)" srcset="_engine/thumbs/vfx/05_ZebuFX/00_Pipeline/projectImage.webp">
-                  <img src="pages/02_VFX/05_ZebuFX/00_Pipeline/projectImage.webp" alt="Nuke Pipeline Setup" class="tile-img" loading="lazy" decoding="async">
+                  <source media="(max-width: 860px)" srcset="_engine/thumbs/vfx/05_ZebuFX/00_Pipeline/emptyImage.webp">
+                  <img src="pages/02_VFX/05_ZebuFX/00_Pipeline/emptyImage.webp" alt="Nuke Pipeline Setup" class="tile-img" loading="lazy" decoding="async">
                 </picture>
-                <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
+                <button type="button" class="tile-category-pill" data-filter-category="all" title="Filter by All">All</button>
                 <a href="https://www.google.com/search?q=Nuke+Pipeline+Setup" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Nuke Pipeline Setup">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
@@ -212,8 +233,8 @@
           <div class="company-banner-strip" style="background-color: #003a40;">
             <div class="company-banner-info">
               <h2 class="company-banner-heading">DNEG</h2>
-              <div class="company-banner-meta"><span class="company-banner-period">Aug-2021 to Present</span><span class="company-banner-sep"> - </span><span class="company-banner-designation">Visual Effects Compositor</span></div>
-              <div class="company-banner-desc">Visual effects compositing for feature films, episodic television, and major commercial productions.</div>
+              <div class="company-banner-meta"><span class="company-banner-period">Feb 2023 to Jan-2026</span><span class="company-banner-sep"> - </span><span class="company-banner-designation">Visual Effects Compositor</span></div>
+              <div class="company-banner-desc">Feature films and Episodic television Series</div>
             </div>
         <a href="https://www.dneg.com" target="_blank" rel="noopener noreferrer" class="company-banner-logo-wrap is-clickable" title="Visit DNEG">
           <img src="pages/02_VFX/04_DNEG/banner_DNEG.webp" alt="DNEG Logo" class="company-banner-logo-img" loading="lazy" decoding="async">
@@ -221,7 +242,7 @@
           </div>
           <div class="company-project-grid">
             
-            <article class="project-tile aspect-vertical" data-category="series" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-12-citadel-s02" class="project-tile aspect-vertical" data-category="series" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -229,7 +250,7 @@
                   <img src="pages/02_VFX/04_DNEG/12_Citadel-S02/projectImage.webp" alt="Citadel S02" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="series" title="Filter by Series">Series</button>
-                <a href="https://www.google.com/search?q=Citadel+S02" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Citadel S02">more...</a>
+                <a href="https://www.google.com/search?q=Citadel+S02+-+series" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Citadel S02">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -242,7 +263,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-11-thamma" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -250,7 +271,7 @@
                   <img src="pages/02_VFX/04_DNEG/11_Thamma/projectImage.webp" alt="Thamma" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Thamma" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Thamma">more...</a>
+                <a href="https://www.google.com/search?q=Thamma+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Thamma">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -263,7 +284,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-04-dneg-10-mercy" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -271,7 +292,7 @@
                   <img src="pages/02_VFX/04_DNEG/10_Mercy/projectImage.webp" alt="Mercy" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Mercy" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Mercy">more...</a>
+                <a href="https://www.google.com/search?q=Mercy+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Mercy">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -284,7 +305,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-09-eden" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -292,7 +313,7 @@
                   <img src="pages/02_VFX/04_DNEG/09_Eden/projectImage.webp" alt="Eden" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Eden" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Eden">more...</a>
+                <a href="https://www.google.com/search?q=Eden+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Eden">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -305,7 +326,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-08-skyforce" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -313,7 +334,7 @@
                   <img src="pages/02_VFX/04_DNEG/08_SkyForce/projectImage.webp" alt="SkyForce" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=SkyForce" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on SkyForce">more...</a>
+                <a href="https://www.google.com/search?q=SkyForce+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on SkyForce">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -326,7 +347,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-07-fountan-of-youth" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -334,7 +355,7 @@
                   <img src="pages/02_VFX/04_DNEG/07_Fountan-of-Youth/projectImage.webp" alt="Fountain of Youth" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Fountain+of+Youth" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Fountain of Youth">more...</a>
+                <a href="https://www.google.com/search?q=Fountain+of+Youth+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Fountain of Youth">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -347,7 +368,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-06-devara" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -355,7 +376,7 @@
                   <img src="pages/02_VFX/04_DNEG/06_Devara/projectImage.webp" alt="Devara" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Devara" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Devara">more...</a>
+                <a href="https://www.google.com/search?q=Devara+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Devara">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -368,7 +389,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-05-furiosa" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -389,7 +410,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-04-munjya" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -397,7 +418,7 @@
                   <img src="pages/02_VFX/04_DNEG/04_Munjya/projectImage.webp" alt="MUNJYA" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=MUNJYA" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on MUNJYA">more...</a>
+                <a href="https://www.google.com/search?q=MUNJYA+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on MUNJYA">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -410,7 +431,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-03-borderlands" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -431,7 +452,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-02-fastx" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -439,7 +460,7 @@
                   <img src="pages/02_VFX/04_DNEG/02_FastX/projectImage.webp" alt="Fast X" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Fast+X" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Fast X">more...</a>
+                <a href="https://www.google.com/search?q=Fast+X+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Fast X">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -452,7 +473,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="series" data-tags="Nuke,Mocha">
+            <article id="proj-04-dneg-01-citadel-s01" class="project-tile aspect-vertical" data-category="series" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -488,7 +509,7 @@
           </div>
           <div class="company-project-grid">
             
-            <article class="project-tile aspect-square" data-category="commercials" data-tags="Nuke,Mocha,Blender,ComfyUI,Other">
+            <article id="proj-03-osmo-01-placeholder" class="project-tile aspect-square" data-category="commercials" data-tags="Nuke,Mocha,Blender,ComfyUI,Other">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -524,7 +545,7 @@
           </div>
           <div class="company-project-grid">
             
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya">
+            <article id="proj-02-the-mill-16-xbox-forza-the-getaway-driver" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -545,7 +566,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-15-ralph-lauren" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -553,7 +574,7 @@
                   <img src="pages/02_VFX/02_The-Mill/15_ralph-lauren/projectImage.webp" alt="Ralph Lauren" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Ralph+Lauren" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Ralph Lauren">more...</a>
+                <a href="https://www.google.com/search?q=Ralph+Lauren+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Ralph Lauren">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -566,7 +587,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-14-the-most-vicious-cycle" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -574,7 +595,7 @@
                   <img src="pages/02_VFX/02_The-Mill/14_the-most-vicious-cycle/projectImage.webp" alt="The Most Vicious Cycle" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=The+Most+Vicious+Cycle" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on The Most Vicious Cycle">more...</a>
+                <a href="https://www.google.com/search?q=The+Most+Vicious+Cycle+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on The Most Vicious Cycle">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -587,7 +608,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-14-mayans" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -595,7 +616,7 @@
                   <img src="pages/02_VFX/02_The-Mill/14_mayans/projectImage.webp" alt="Mayans" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Mayans" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Mayans">more...</a>
+                <a href="https://www.google.com/search?q=Mayans+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Mayans">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -608,7 +629,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-13-dick-s-sporting-goods-play-like-you-own-it" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -616,7 +637,7 @@
                   <img src="pages/02_VFX/02_The-Mill/13_dick-s-sporting-goods-play-like-you-own-it/projectImage.webp" alt="Dick&#x27;s Sporting Goods- Play Like You Own It" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Dick%27s+Sporting+Goods-+Play+Like+You+Own+It" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Dick&#x27;s Sporting Goods- Play Like You Own It">more...</a>
+                <a href="https://www.google.com/search?q=Dick%27s+Sporting+Goods-+Play+Like+You+Own+It+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Dick&#x27;s Sporting Goods- Play Like You Own It">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -629,7 +650,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-13-comcast" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -637,7 +658,7 @@
                   <img src="pages/02_VFX/02_The-Mill/13_comcast/projectImage.webp" alt="Comcast" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Comcast" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Comcast">more...</a>
+                <a href="https://www.google.com/search?q=Comcast+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Comcast">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -650,7 +671,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Houdini">
+            <article id="proj-02-the-mill-12-the-disney-wish-cruise-line" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Houdini">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -658,7 +679,7 @@
                   <img src="pages/02_VFX/02_The-Mill/12_the-disney-wish-cruise-line/projectImage.webp" alt="The Disney Wish - Cruise Line" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=The+Disney+Wish+-+Cruise+Line" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on The Disney Wish - Cruise Line">more...</a>
+                <a href="https://www.google.com/search?q=The+Disney+Wish+-+Cruise+Line+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on The Disney Wish - Cruise Line">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -671,7 +692,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya">
+            <article id="proj-02-the-mill-12-buschlight" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -679,7 +700,7 @@
                   <img src="pages/02_VFX/02_The-Mill/12_buschlight/projectImage.webp" alt="Buschlight" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Buschlight" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Buschlight">more...</a>
+                <a href="https://www.google.com/search?q=Buschlight+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Buschlight">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -692,7 +713,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke Studio,V-Ray,Houdini">
+            <article id="proj-02-the-mill-11-gmc-hummer-ev-quiet-revolution" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke Studio,V-Ray,Houdini">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -700,7 +721,7 @@
                   <img src="pages/02_VFX/02_The-Mill/11_gmc-hummer-ev-quiet-revolution/projectImage.webp" alt="GMC Hummer EV - Quiet Revolution" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=GMC+Hummer+EV+-+Quiet+Revolution" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on GMC Hummer EV - Quiet Revolution">more...</a>
+                <a href="https://www.google.com/search?q=GMC+Hummer+EV+-+Quiet+Revolution+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on GMC Hummer EV - Quiet Revolution">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -713,7 +734,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Photoshop,SynthEyes">
+            <article id="proj-02-the-mill-11-buschlight-voice-of-the-mountains" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Photoshop,SynthEyes">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -721,7 +742,7 @@
                   <img src="pages/02_VFX/02_The-Mill/11_buschlight-voice-of-the-mountains/projectImage.webp" alt="BuschLight - Voice of the Mountains" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=BuschLight+-+Voice+of+the+Mountains" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on BuschLight - Voice of the Mountains">more...</a>
+                <a href="https://www.google.com/search?q=BuschLight+-+Voice+of+the+Mountains+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on BuschLight - Voice of the Mountains">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -734,7 +755,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Flame">
+            <article id="proj-02-the-mill-10-three-5g-real-5g-has-arrived" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Flame">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -742,7 +763,7 @@
                   <img src="pages/02_VFX/02_The-Mill/10_three-5g-real-5g-has-arrived/projectImage.webp" alt="Three 5G - Real 5G Has Arrived" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Three+5G+-+Real+5G+Has+Arrived" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Three 5G - Real 5G Has Arrived">more...</a>
+                <a href="https://www.google.com/search?q=Three+5G+-+Real+5G+Has+Arrived+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Three 5G - Real 5G Has Arrived">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -755,7 +776,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya">
+            <article id="proj-02-the-mill-10-adidas" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -763,7 +784,7 @@
                   <img src="pages/02_VFX/02_The-Mill/10_adidas/projectImage.webp" alt="Adidas" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Adidas" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Adidas">more...</a>
+                <a href="https://www.google.com/search?q=Adidas+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Adidas">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -776,7 +797,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-09-michelob-ultra" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -784,7 +805,7 @@
                   <img src="pages/02_VFX/02_The-Mill/09_michelob-ultra/projectImage.webp" alt="Michelob Ultra" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Michelob+Ultra" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Michelob Ultra">more...</a>
+                <a href="https://www.google.com/search?q=Michelob+Ultra+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Michelob Ultra">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -797,7 +818,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,After Effects">
+            <article id="proj-02-the-mill-09-adidas-create-the-answer" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,After Effects">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -805,7 +826,7 @@
                   <img src="pages/02_VFX/02_The-Mill/09_adidas-create-the-answer/projectImage.webp" alt="Adidas - Create The Answer" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Adidas+-+Create+The+Answer" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Adidas - Create The Answer">more...</a>
+                <a href="https://www.google.com/search?q=Adidas+-+Create+The+Answer+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Adidas - Create The Answer">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -818,7 +839,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-08-servicenow" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -826,7 +847,7 @@
                   <img src="pages/02_VFX/02_The-Mill/08_servicenow/projectImage.webp" alt="ServiceNow" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=ServiceNow" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on ServiceNow">more...</a>
+                <a href="https://www.google.com/search?q=ServiceNow+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on ServiceNow">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -839,7 +860,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-07-the-odd-one-out" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -847,7 +868,7 @@
                   <img src="pages/02_VFX/02_The-Mill/07_the-odd-one-out/projectImage.webp" alt="The Odd One Out" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=The+Odd+One+Out" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on The Odd One Out">more...</a>
+                <a href="https://www.google.com/search?q=The+Odd+One+Out+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on The Odd One Out">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -860,7 +881,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya">
+            <article id="proj-02-the-mill-07-person-of-interest" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -868,7 +889,7 @@
                   <img src="pages/02_VFX/02_The-Mill/07_person-of-interest/projectImage.webp" alt="Person Of Interest" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Person+Of+Interest" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Person Of Interest">more...</a>
+                <a href="https://www.google.com/search?q=Person+Of+Interest+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Person Of Interest">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -881,7 +902,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya,Mocha Pro">
+            <article id="proj-02-the-mill-06-pepsi-the-call-super-bowl-halftime" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya,Mocha Pro">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -889,7 +910,7 @@
                   <img src="pages/02_VFX/02_The-Mill/06_pepsi-the-call-super-bowl-halftime/projectImage.webp" alt="Pepsi - &#x27;The Call&#x27; Super Bowl Halftime" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Pepsi+-+%27The+Call%27+Super+Bowl+Halftime" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Pepsi - &#x27;The Call&#x27; Super Bowl Halftime">more...</a>
+                <a href="https://www.google.com/search?q=Pepsi+-+%27The+Call%27+Super+Bowl+Halftime+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Pepsi - &#x27;The Call&#x27; Super Bowl Halftime">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -902,7 +923,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-06-budlight-hbo-joust" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -910,7 +931,7 @@
                   <img src="pages/02_VFX/02_The-Mill/06_budlight-hbo-joust/projectImage.webp" alt="BudLight - HBO Joust" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=BudLight+-+HBO+Joust" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on BudLight - HBO Joust">more...</a>
+                <a href="https://www.google.com/search?q=BudLight+-+HBO+Joust+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on BudLight - HBO Joust">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -923,7 +944,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="music-videos" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-05-jay-prince-beamlight" class="project-tile aspect-horizontal" data-category="music-videos" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -931,7 +952,7 @@
                   <img src="pages/02_VFX/02_The-Mill/05_jay-prince-beamlight/projectImage.webp" alt="JAY PRINCE - Beamlight" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="music-videos" title="Filter by Music Videos">Music Videos</button>
-                <a href="https://www.google.com/search?q=JAY+PRINCE+-+Beamlight" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on JAY PRINCE - Beamlight">more...</a>
+                <a href="https://www.google.com/search?q=JAY+PRINCE+-+Beamlight+-+music+video" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on JAY PRINCE - Beamlight">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -944,7 +965,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-04-walmart-famous-cars" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -952,7 +973,7 @@
                   <img src="pages/02_VFX/02_The-Mill/04_walmart-famous-cars/projectImage.webp" alt="Walmart | Famous Cars" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Walmart+%7C+Famous+Cars" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Walmart | Famous Cars">more...</a>
+                <a href="https://www.google.com/search?q=Walmart+%7C+Famous+Cars+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Walmart | Famous Cars">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -965,7 +986,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya,Python,Flame">
+            <article id="proj-02-the-mill-04-directv-goatbusters" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Maya,Python,Flame">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -973,7 +994,7 @@
                   <img src="pages/02_VFX/02_The-Mill/04_directv-goatbusters/projectImage.webp" alt="DirecTV - GOATbusters" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=DirecTV+-+GOATbusters" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on DirecTV - GOATbusters">more...</a>
+                <a href="https://www.google.com/search?q=DirecTV+-+GOATbusters+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on DirecTV - GOATbusters">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -986,7 +1007,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-03-asda-christmas-is-coming" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -994,7 +1015,7 @@
                   <img src="pages/02_VFX/02_The-Mill/03_asda-christmas-is-coming/projectImage.webp" alt="ASDA - Christmas is Coming" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=ASDA+-+Christmas+is+Coming" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on ASDA - Christmas is Coming">more...</a>
+                <a href="https://www.google.com/search?q=ASDA+-+Christmas+is+Coming+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on ASDA - Christmas is Coming">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1007,7 +1028,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="music-videos" data-tags="Nuke,Maya">
+            <article id="proj-02-the-mill-02-the-chemical-brothers-free-yourself" class="project-tile aspect-horizontal" data-category="music-videos" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1015,7 +1036,7 @@
                   <img src="pages/02_VFX/02_The-Mill/02_the-chemical-brothers-free-yourself/projectImage.webp" alt="The Chemical Brothers - Free Yourself" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="music-videos" title="Filter by Music Videos">Music Videos</button>
-                <a href="https://www.google.com/search?q=The+Chemical+Brothers+-+Free+Yourself" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on The Chemical Brothers - Free Yourself">more...</a>
+                <a href="https://www.google.com/search?q=The+Chemical+Brothers+-+Free+Yourself+-+music+video" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on The Chemical Brothers - Free Yourself">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1028,7 +1049,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-01-doller-shave-club-get-ready" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1036,7 +1057,7 @@
                   <img src="pages/02_VFX/02_The-Mill/01_doller-shave-club-get-ready/projectImage.webp" alt="Doller Shave Club - Get Ready" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Doller+Shave+Club+-+Get+Ready" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Doller Shave Club - Get Ready">more...</a>
+                <a href="https://www.google.com/search?q=Doller+Shave+Club+-+Get+Ready+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Doller Shave Club - Get Ready">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1049,7 +1070,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-02-the-mill-01-arxiv-archive" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1057,7 +1078,7 @@
                   <img src="pages/02_VFX/02_The-Mill/01_arxiv-archive/projectImage.webp" alt="ARXIV/ Archive" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=ARXIV%2F+Archive" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on ARXIV/ Archive">more...</a>
+                <a href="https://www.google.com/search?q=ARXIV%2F+Archive+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on ARXIV/ Archive">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1085,7 +1106,7 @@
           </div>
           <div class="company-project-grid">
             
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-24-kamarottu-checkpost" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1093,7 +1114,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/24_kamarottu-checkpost/projectImage.webp" alt="Kamarottu CheckPost" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Kamarottu+CheckPost" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Kamarottu CheckPost">more...</a>
+                <a href="https://www.google.com/search?q=Kamarottu+CheckPost+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Kamarottu CheckPost">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1106,7 +1127,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-23-shankanaada" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1114,7 +1135,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/23_shankanaada/projectImage.webp" alt="Shankanaada" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Shankanaada" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Shankanaada">more...</a>
+                <a href="https://www.google.com/search?q=Shankanaada+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Shankanaada">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1127,7 +1148,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-22-samhara" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1135,7 +1156,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/22_samhara/projectImage.webp" alt="Samhara" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Samhara" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Samhara">more...</a>
+                <a href="https://www.google.com/search?q=Samhara+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Samhara">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1148,7 +1169,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-21-bmw" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1156,7 +1177,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/21_bmw/projectImage.webp" alt="BMW" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=BMW" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on BMW">more...</a>
+                <a href="https://www.google.com/search?q=BMW+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on BMW">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1169,7 +1190,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-20-saguva-dariyalli" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1177,7 +1198,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/20_saguva-dariyalli/projectImage.webp" alt="Saguva Dariyalli" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Saguva+Dariyalli" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Saguva Dariyalli">more...</a>
+                <a href="https://www.google.com/search?q=Saguva+Dariyalli+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Saguva Dariyalli">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1190,7 +1211,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Silhouette,Mocha">
+            <article id="proj-01-pixelframes-19-anjaniputra" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Silhouette,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1198,7 +1219,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/19_anjaniputra/projectImage.webp" alt="Anjaniputra" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Anjaniputra" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Anjaniputra">more...</a>
+                <a href="https://www.google.com/search?q=Anjaniputra+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Anjaniputra">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1211,7 +1232,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-18-abhisaarike" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1219,7 +1240,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/18_abhisaarike/projectImage.webp" alt="Abhisaarike" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Abhisaarike" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Abhisaarike">more...</a>
+                <a href="https://www.google.com/search?q=Abhisaarike+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Abhisaarike">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1232,7 +1253,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
+            <article id="proj-01-pixelframes-17-navashakthi-navarathri" class="project-tile aspect-horizontal" data-category="commercials" data-tags="Nuke,Mocha">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1240,7 +1261,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/17_navashakthi-navarathri/projectImage.webp" alt="Navashakthi Navarathri" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="commercials" title="Filter by Commercials">Commercials</button>
-                <a href="https://www.google.com/search?q=Navashakthi+Navarathri" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Navashakthi Navarathri">more...</a>
+                <a href="https://www.google.com/search?q=Navashakthi+Navarathri+-+commercial" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Navashakthi Navarathri">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1253,7 +1274,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-16-bcl-sandalwood" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1261,7 +1282,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/16_bcl-sandalwood/projectImage.webp" alt="BCL Sandalwood" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=BCL+Sandalwood" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on BCL Sandalwood">more...</a>
+                <a href="https://www.google.com/search?q=BCL+Sandalwood+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on BCL Sandalwood">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1274,7 +1295,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-15-uddishya" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1282,7 +1303,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/15_uddishya/projectImage.webp" alt="Uddishya" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Uddishya" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Uddishya">more...</a>
+                <a href="https://www.google.com/search?q=Uddishya+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Uddishya">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1295,7 +1316,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-14-jai-maruti-800" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1303,7 +1324,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/14_jai-maruti-800/projectImage.webp" alt="Jai Maruti 800" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Jai+Maruti+800" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Jai Maruti 800">more...</a>
+                <a href="https://www.google.com/search?q=Jai+Maruti+800+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Jai Maruti 800">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1316,7 +1337,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-13-java" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1324,7 +1345,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/13_java/projectImage.webp" alt="Java" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Java" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Java">more...</a>
+                <a href="https://www.google.com/search?q=Java+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Java">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1337,7 +1358,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-12-mantram" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1345,7 +1366,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/12_mantram/projectImage.webp" alt="Mantram" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Mantram" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Mantram">more...</a>
+                <a href="https://www.google.com/search?q=Mantram+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Mantram">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1358,7 +1379,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-11-double-engine" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1366,7 +1387,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/11_double-engine/projectImage.webp" alt="Double Engine" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Double+Engine" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Double Engine">more...</a>
+                <a href="https://www.google.com/search?q=Double+Engine+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Double Engine">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1379,7 +1400,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-10-patibeku-com" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1387,7 +1408,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/10_patibeku-com/projectImage.webp" alt="PatiBeku.com" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=PatiBeku.com" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on PatiBeku.com">more...</a>
+                <a href="https://www.google.com/search?q=PatiBeku.com+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on PatiBeku.com">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1400,7 +1421,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-09-sihir" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1408,7 +1429,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/09_sihir/projectImage.webp" alt="Sihir" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Sihir" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Sihir">more...</a>
+                <a href="https://www.google.com/search?q=Sihir+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Sihir">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1421,7 +1442,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya,Photoshop">
+            <article id="proj-01-pixelframes-08-kataka" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya,Photoshop">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1429,7 +1450,7 @@
                   <img src="pages/02_VFX/01_PixelFrames/08_kataka/projectImage.webp" alt="Kataka" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Kataka" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Kataka">more...</a>
+                <a href="https://www.google.com/search?q=Kataka+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Kataka">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
@@ -1442,7 +1463,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-07-samyuktha-2" class="project-tile aspect-vertical" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1450,12 +1471,12 @@
                   <img src="pages/02_VFX/01_PixelFrames/07_samyuktha-2/projectImage.webp" alt="Samyuktha-2" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Samyuktha-2" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Samyuktha-2">more...</a>
+                <a href="https://www.google.com/search?q=Samyuktha-2+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Samyuktha-2">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
                       <span>Samyuktha-2</span>
-                      <span class="tile-year">2018 - 2023</span>
+                      <span class="tile-year">2016</span>
                     </h3>
                     <p class="tile-desc">Visual effects compositing, clean plate reconstruction, and integration for Samyuktha-2.</p>
                     <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Maya">Maya</button></div>
@@ -1463,7 +1484,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-06-eradu-kanasu" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1471,12 +1492,12 @@
                   <img src="pages/02_VFX/01_PixelFrames/06_eradu-kanasu/projectImage.webp" alt="Eradu Kanasu" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Eradu+Kanasu" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Eradu Kanasu">more...</a>
+                <a href="https://www.google.com/search?q=Eradu+Kanasu+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Eradu Kanasu">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
                       <span>Eradu Kanasu</span>
-                      <span class="tile-year">2018 - 2023</span>
+                      <span class="tile-year">2016</span>
                     </h3>
                     <p class="tile-desc">Visual effects compositing, clean plate reconstruction, and integration for Eradu Kanasu.</p>
                     <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Maya">Maya</button></div>
@@ -1484,7 +1505,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-05-smile-please" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1492,12 +1513,12 @@
                   <img src="pages/02_VFX/01_PixelFrames/05_smile-please/projectImage.webp" alt="Smile Please" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Smile+Please" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Smile Please">more...</a>
+                <a href="https://www.google.com/search?q=Smile+Please+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Smile Please">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
                       <span>Smile Please</span>
-                      <span class="tile-year">2018 - 2023</span>
+                      <span class="tile-year">2015</span>
                     </h3>
                     <p class="tile-desc">Visual effects compositing, clean plate reconstruction, and integration for Smile Please.</p>
                     <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Maya">Maya</button></div>
@@ -1505,7 +1526,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-04-bengaluru-underworld" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1513,12 +1534,12 @@
                   <img src="pages/02_VFX/01_PixelFrames/04_bengaluru-underworld/projectImage.webp" alt="Bengaluru Underworld" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Bengaluru+Underworld" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Bengaluru Underworld">more...</a>
+                <a href="https://www.google.com/search?q=Bengaluru+Underworld+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Bengaluru Underworld">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
                       <span>Bengaluru Underworld</span>
-                      <span class="tile-year">2018 - 2023</span>
+                      <span class="tile-year">2015</span>
                     </h3>
                     <p class="tile-desc">Visual effects compositing, clean plate reconstruction, and integration for Bengaluru Underworld.</p>
                     <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Maya">Maya</button></div>
@@ -1526,7 +1547,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-03-badmaash" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1534,12 +1555,12 @@
                   <img src="pages/02_VFX/01_PixelFrames/03_badmaash/projectImage.webp" alt="Badmaash" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Badmaash" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Badmaash">more...</a>
+                <a href="https://www.google.com/search?q=Badmaash+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Badmaash">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
                       <span>Badmaash</span>
-                      <span class="tile-year">2018 - 2023</span>
+                      <span class="tile-year">2015</span>
                     </h3>
                     <p class="tile-desc">Visual effects compositing, clean plate reconstruction, and integration for Badmaash.</p>
                     <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Maya">Maya</button></div>
@@ -1547,7 +1568,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-02-ajaramara" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1555,12 +1576,12 @@
                   <img src="pages/02_VFX/01_PixelFrames/02_ajaramara/projectImage.webp" alt="Ajaramara" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Ajaramara" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Ajaramara">more...</a>
+                <a href="https://www.google.com/search?q=Ajaramara+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Ajaramara">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
                       <span>Ajaramara</span>
-                      <span class="tile-year">2018 - 2023</span>
+                      <span class="tile-year">2015</span>
                     </h3>
                     <p class="tile-desc">Visual effects compositing, clean plate reconstruction, and integration for Ajaramara.</p>
                     <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Maya">Maya</button></div>
@@ -1568,7 +1589,7 @@
                 </div>
               </div>
             </article>
-            <article class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya">
+            <article id="proj-01-pixelframes-01-ricky" class="project-tile aspect-horizontal" data-category="films" data-tags="Nuke,Maya,After effects,Mocha,PFTrack">
               <div class="tile-circling-border" aria-hidden="true"></div>
               <div class="tile-inner">
                 <picture>
@@ -1576,15 +1597,15 @@
                   <img src="pages/02_VFX/01_PixelFrames/01_ricky/projectImage.webp" alt="Ricky" class="tile-img" loading="lazy" decoding="async">
                 </picture>
                 <button type="button" class="tile-category-pill" data-filter-category="films" title="Filter by Films">Films</button>
-                <a href="https://www.google.com/search?q=Ricky" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Ricky">more...</a>
+                <a href="https://www.google.com/search?q=Ricky+-+film" target="_blank" rel="noopener noreferrer" class="tile-more-link" title="More information on Ricky">more...</a>
                 <div class="tile-hover-overlay">
                   <div class="tile-hover-content">
                     <h3 class="tile-title">
                       <span>Ricky</span>
-                      <span class="tile-year">2018 - 2023</span>
+                      <span class="tile-year">2015</span>
                     </h3>
-                    <p class="tile-desc">Visual effects compositing, clean plate reconstruction, and integration for Ricky.</p>
-                    <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Maya">Maya</button></div>
+                    <p class="tile-desc">Compositing, Match move, roto, prep and cleanup, motion graphics, modeling and lighting, etc</p>
+                    <div class="tile-tags-wrap"><button type="button" class="tile-tag" data-tag="Nuke">Nuke</button><button type="button" class="tile-tag" data-tag="Maya">Maya</button><button type="button" class="tile-tag" data-tag="After effects">After effects</button><button type="button" class="tile-tag" data-tag="Mocha">Mocha</button><button type="button" class="tile-tag" data-tag="PFTrack">PFTrack</button></div>
                   </div>
                 </div>
               </div>

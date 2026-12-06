@@ -127,10 +127,28 @@ export function initHomeBackgroundSlider(containerId = 'home-bg-slider') {
     return ((angle % 360) + 360) % 360;
   }
 
-  function getClipPath(directionOrAngle, progress) {
+  function evaluateCubicBezierEase(x, p1x = 0.65, p1y = 0, p2x = 0.35, p2y = 1) {
+    const tClamp = Math.max(0, Math.min(1, x));
+    if (tClamp <= 0 || tClamp >= 1) return tClamp;
+    const sampleX = (t) => ((1 - 3 * p2x + 3 * p1x) * t * t * t) + ((3 * p2x - 6 * p1x) * t * t) + (3 * p1x * t);
+    const sampleY = (t) => ((1 - 3 * p2y + 3 * p1y) * t * t * t) + ((3 * p2y - 6 * p1y) * t * t) + (3 * p1y * t);
+    let lo = 0;
+    let hi = 1;
+    let t = tClamp;
+    for (let i = 0; i < 12; i++) {
+      const estX = sampleX(t);
+      if (Math.abs(estX - tClamp) < 1e-5) break;
+      if (estX < tClamp) lo = t;
+      else hi = t;
+      t = 0.5 * (lo + hi);
+    }
+    return sampleY(t);
+  }
+
+  function getWipeGeometry(directionOrAngle, progress) {
     const p = Math.max(0, Math.min(1, progress));
-    if (p <= 0.0001) return 'polygon(0% 0%, 0% 0%, 0% 0%)';
-    if (p >= 0.9999) return 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+    if (p <= 0.0001) return { clipPath: 'polygon(0% 0%, 0% 0%, 0% 0%)', edge: null };
+    if (p >= 0.9999) return { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', edge: null };
 
     const rad = (resolveAngleDegrees(directionOrAngle) * Math.PI) / 180;
     const dx = Math.sin(rad);
@@ -161,8 +179,64 @@ export function initHomeBackgroundSlider(containerId = 'home-bg-slider') {
       if (currIn) out.push(curr);
     }
 
-    if (out.length === 0) return 'polygon(0% 0%, 0% 0%, 0% 0%)';
-    return `polygon(${out.map(([x, y]) => `${(x * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`).join(', ')})`;
+    // Solve exact unit-box boundary segment [u1,v1] -> [u2,v2] for dx*u + dy*v = thresh
+    const hits = [];
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const pushHit = (u, v) => {
+      if (hits.some(([hx, hy]) => Math.hypot(hx - u, hy - v) < 1e-4)) return;
+      hits.push([u, v]);
+    };
+    if (Math.abs(dy) > 1e-7) {
+      const v0 = thresh / dy;
+      if (v0 >= -1e-5 && v0 <= 1 + 1e-5) pushHit(0, clamp01(v0));
+      const v1 = (thresh - dx) / dy;
+      if (v1 >= -1e-5 && v1 <= 1 + 1e-5) pushHit(1, clamp01(v1));
+    }
+    if (Math.abs(dx) > 1e-7) {
+      const u0 = thresh / dx;
+      if (u0 >= -1e-5 && u0 <= 1 + 1e-5) pushHit(clamp01(u0), 0);
+      const u1 = (thresh - dy) / dx;
+      if (u1 >= -1e-5 && u1 <= 1 + 1e-5) pushHit(clamp01(u1), 1);
+    }
+
+    const clipPath = out.length === 0
+      ? 'polygon(0% 0%, 0% 0%, 0% 0%)'
+      : `polygon(${out.map(([x, y]) => `${(x * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`).join(', ')})`;
+
+    return { clipPath, edge: hits.length >= 2 ? [hits[0], hits[1]] : null };
+  }
+
+  let wipeLineEl = container.parentElement ? container.parentElement.querySelector('.home-wipe-line') : null;
+  if (!wipeLineEl && container.parentElement) {
+    wipeLineEl = document.createElement('div');
+    wipeLineEl.className = 'home-wipe-line';
+    wipeLineEl.setAttribute('aria-hidden', 'true');
+    container.parentElement.appendChild(wipeLineEl);
+  }
+
+  function updateWipeLineVisual(edge, rawProgress) {
+    if (!wipeLineEl) return;
+    if (!edge || rawProgress <= 0.002 || rawProgress >= 0.998) {
+      wipeLineEl.style.opacity = '0';
+      return;
+    }
+    const cw = container.clientWidth || window.innerWidth;
+    const ch = container.clientHeight || window.innerHeight;
+    const x1 = edge[0][0] * cw;
+    const y1 = edge[0][1] * ch;
+    const x2 = edge[1][0] * cw;
+    const y2 = edge[1][1] * ch;
+    const lineLen = Math.hypot(x2 - x1, y2 - y1);
+    if (lineLen < 2) {
+      wipeLineEl.style.opacity = '0';
+      return;
+    }
+    const angleDeg = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+    const fadeIn = Math.min(1, (rawProgress - 0.002) / 0.025);
+    const fadeOut = Math.min(1, (0.998 - rawProgress) / 0.025);
+    wipeLineEl.style.width = `${lineLen.toFixed(2)}px`;
+    wipeLineEl.style.transform = `translate3d(${x1.toFixed(2)}px, ${(y1 - 1).toFixed(2)}px, 0) rotate(${angleDeg.toFixed(3)}deg)`;
+    wipeLineEl.style.opacity = Math.max(0, Math.min(fadeIn, fadeOut)).toFixed(3);
   }
 
   function scheduleIdle(fn, timeoutMs, fallbackMs) {
@@ -258,6 +332,8 @@ export function initHomeBackgroundSlider(containerId = 'home-bg-slider') {
   let targetScroll = 0;
   let currentScroll = 0;
   let isRunning = false;
+  let keyAnim = null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function renderWipe(s) {
     const normalized = ((s % totalSlides) + totalSlides) % totalSlides;
@@ -286,13 +362,17 @@ export function initHomeBackgroundSlider(containerId = 'home-bg-slider') {
       incomingSlide.style.zIndex = '0';
       incomingSlide.style.clipPath = 'none';
       incomingSlide.classList.remove('is-active');
+      updateWipeLineVisual(null, 0);
     } else {
       ensureSlideMediaLoaded(incomingSlide);
       const wipeAngle = incomingSlide.getAttribute('data-wipe-angle') || incomingSlide.getAttribute('data-wipe-from') || globalWipeAngle;
+      const easedProgress = reducedMotion ? progress : evaluateCubicBezierEase(progress, 0.65, 0, 0.35, 1);
+      const { clipPath, edge } = getWipeGeometry(wipeAngle, easedProgress);
       incomingSlide.style.visibility = 'visible';
       incomingSlide.style.zIndex = '2';
-      incomingSlide.style.clipPath = getClipPath(wipeAngle, progress);
+      incomingSlide.style.clipPath = clipPath;
       incomingSlide.classList.add('is-active');
+      updateWipeLineVisual(edge, easedProgress);
 
       const incomingVideo = incomingSlide.querySelector('video');
       if (incomingVideo && incomingVideo.paused && !document.hidden) {
@@ -316,7 +396,26 @@ export function initHomeBackgroundSlider(containerId = 'home-bg-slider') {
     }
   }
 
-  function updateLoop() {
+  function updateLoop(now) {
+    if (keyAnim) {
+      const elapsed = Math.max(0, (now || performance.now()) - keyAnim.startTime);
+      const t = Math.min(1, elapsed / keyAnim.duration);
+      const k = reducedMotion ? t : evaluateCubicBezierEase(t, 0.65, 0, 0.35, 1);
+      currentScroll = keyAnim.from + (keyAnim.to - keyAnim.from) * k;
+      targetScroll = currentScroll;
+      renderWipe(currentScroll);
+      if (t >= 1) {
+        currentScroll = keyAnim.to;
+        targetScroll = keyAnim.to;
+        keyAnim = null;
+        isRunning = false;
+        renderWipe(currentScroll);
+        return;
+      }
+      requestAnimationFrame(updateLoop);
+      return;
+    }
+
     const diff = targetScroll - currentScroll;
     if (Math.abs(diff) > 0.0003) {
       currentScroll += diff * 0.22;
@@ -338,6 +437,7 @@ export function initHomeBackgroundSlider(containerId = 'home-bg-slider') {
 
   window.addEventListener('wheel', (e) => {
     e.preventDefault();
+    keyAnim = null;
     const scrollDistance = Math.max(500, window.innerHeight * 0.85);
     targetScroll += e.deltaY / scrollDistance;
     startAnimation();
@@ -360,6 +460,7 @@ export function initHomeBackgroundSlider(containerId = 'home-bg-slider') {
 
   window.addEventListener('touchmove', (e) => {
     if (!isTouching || !e.touches || e.touches.length === 0) return;
+    keyAnim = null;
     const currentY = e.touches[0].clientY;
     const currentX = e.touches[0].clientX;
     const deltaY = lastTouchY - currentY;
@@ -380,14 +481,26 @@ export function initHomeBackgroundSlider(containerId = 'home-bg-slider') {
 
     if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
       e.preventDefault();
-      targetScroll = Math.floor(targetScroll + 1);
+      const base = keyAnim ? keyAnim.to : currentScroll;
+      const dest = Math.floor(base + 1);
+      keyAnim = { from: currentScroll, to: dest, startTime: performance.now(), duration: 680 };
+      targetScroll = dest;
       startAnimation();
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
       e.preventDefault();
-      targetScroll = Math.ceil(targetScroll - 1);
+      const base = keyAnim ? keyAnim.to : currentScroll;
+      const dest = Math.ceil(base - 1);
+      keyAnim = { from: currentScroll, to: dest, startTime: performance.now(), duration: 680 };
+      targetScroll = dest;
       startAnimation();
     }
   });
+
+  window.addEventListener('resize', () => {
+    if (!window.matchMedia(MOBILE_MQ).matches) {
+      renderWipe(currentScroll);
+    }
+  }, { passive: true });
 
   document.addEventListener('visibilitychange', () => {
     slides.forEach((s) => {

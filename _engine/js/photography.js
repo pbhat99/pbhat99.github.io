@@ -71,42 +71,93 @@
     }
   }
 
+  const VALID_TABS = new Set(['all', 'photos', 'panos']);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let filterTimer = null;
+
+  function readTabFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get('filter') || params.get('tab') || 'all').trim().toLowerCase();
+    return VALID_TABS.has(raw) ? raw : 'all';
+  }
+
+  function syncUrlTab(tab) {
+    if (!window.history || !window.history.replaceState) return;
+    const url = new URL(window.location.href);
+    if (tab && tab !== 'all') url.searchParams.set('filter', tab);
+    else url.searchParams.delete('filter');
+    url.searchParams.delete('tab');
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  function syncTabButtons(tab) {
+    document.querySelectorAll('.filter-bar [data-tab]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+    });
+  }
+
   function getTargetColumnCount(tab) {
     const w = window.innerWidth;
     if (tab === 'panos') return w <= 600 ? 1 : 2;
     return w <= 640 ? 2 : 3;
   }
 
-  function renderWaterfall(tab) {
-    currentGalleryTab = tab || currentGalleryTab;
+  function renderWaterfall(tab, animate = false) {
+    const nextTab = VALID_TABS.has(tab) ? tab : currentGalleryTab;
+    currentGalleryTab = nextTab;
     const container = document.getElementById('photoWaterfallContainer');
     if (!container || !allWaterfallItems.length) return;
 
-    const items = allWaterfallItems.filter((item) => currentGalleryTab === 'all' || item.type === currentGalleryTab);
-    const numCols = getTargetColumnCount(currentGalleryTab);
-    const cols = Array.from({ length: numCols }, () => []);
-    const colHeights = new Array(numCols).fill(0);
+    clearTimeout(filterTimer);
 
-    items.forEach((item) => {
-      let minCol = 0;
-      for (let c = 1; c < numCols; c++) {
-        if (colHeights[c] < colHeights[minCol]) minCol = c;
-      }
-      cols[minCol].push(item.element);
-      colHeights[minCol] += 1 / (item.aspect || 1.778);
-    });
+    const commitColumns = (revealCards) => {
+      const items = allWaterfallItems.filter((item) => nextTab === 'all' || item.type === nextTab);
+      const numCols = getTargetColumnCount(nextTab);
+      const cols = Array.from({ length: numCols }, () => []);
+      const colHeights = new Array(numCols).fill(0);
 
-    container.textContent = '';
-    container.className = `waterfall-container waterfall-${numCols}-col`;
-    cols.forEach((colItems) => {
-      const colDiv = document.createElement('div');
-      colDiv.className = 'waterfall-col';
-      colItems.forEach((el) => {
-        el.style.display = '';
-        colDiv.appendChild(el);
+      items.forEach((item) => {
+        let minCol = 0;
+        for (let c = 1; c < numCols; c++) {
+          if (colHeights[c] < colHeights[minCol]) minCol = c;
+        }
+        cols[minCol].push(item.element);
+        colHeights[minCol] += 1 / (item.aspect || 1.778);
       });
-      container.appendChild(colDiv);
-    });
+
+      container.textContent = '';
+      container.className = `waterfall-container waterfall-${numCols}-col`;
+
+      let enterIdx = 0;
+      cols.forEach((colItems) => {
+        const colDiv = document.createElement('div');
+        colDiv.className = 'waterfall-col';
+        colItems.forEach((el) => {
+          el.style.display = '';
+          el.classList.remove('is-entering');
+          if (revealCards) {
+            el.style.setProperty('--stagger-delay', `${Math.min(enterIdx * 22, 140)}ms`);
+            el.classList.add('is-entering');
+            enterIdx++;
+          } else {
+            el.style.removeProperty('--stagger-delay');
+          }
+          colDiv.appendChild(el);
+        });
+        container.appendChild(colDiv);
+      });
+    };
+
+    if (!animate || reducedMotion) {
+      container.classList.remove('is-switching');
+      commitColumns(false);
+      return;
+    }
+
+    container.classList.add('is-switching');
+    filterTimer = setTimeout(() => {
+      requestAnimationFrame(() => commitColumns(true));
+    }, 140);
   }
 
   function buildFilmstrip(key) {
@@ -235,12 +286,11 @@
 
   window.switchGalleryTab = function (tab, e) {
     if (e && e.stopPropagation) e.stopPropagation();
-
-    document.querySelectorAll('.filter-bar [data-tab]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
-    });
-
-    renderWaterfall(tab);
+    const nextTab = VALID_TABS.has(tab) ? tab : 'all';
+    syncTabButtons(nextTab);
+    if (nextTab === currentGalleryTab) return;
+    syncUrlTab(nextTab);
+    renderWaterfall(nextTab, true);
   };
 
   window.openPhotoViewer = (idx) => openViewer('photos', idx);
@@ -275,14 +325,40 @@
       aspect: parseFloat(el.getAttribute('data-aspect') || el.style.getPropertyValue('--aspect') || '1.778')
     }));
 
-    // Ensure mobile viewports start with responsive column count immediately
-    if (getTargetColumnCount('all') !== 3) {
-      renderWaterfall('all');
+    // Restore saved URL filter tab immediately before first visual interaction
+    const initialTab = readTabFromUrl();
+    currentGalleryTab = initialTab;
+    syncTabButtons(initialTab);
+    if (initialTab !== 'all' || getTargetColumnCount(initialTab) !== 3) {
+      renderWaterfall(initialTab, false);
     }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const openId = (urlParams.get('open') || '').trim();
+    if (openId) {
+      const pIdx = photos.findIndex((p) => p.id === openId);
+      const paIdx = panos.findIndex((p) => p.id === openId);
+      const tileEl = document.getElementById(`media-${openId}`);
+      if (tileEl) {
+        tileEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+      if (pIdx !== -1) openViewer('photos', pIdx);
+      else if (paIdx !== -1) openViewer('panos', paIdx);
+    }
+
+    window.addEventListener('popstate', () => {
+      const tab = readTabFromUrl();
+      syncTabButtons(tab);
+      if (tab !== currentGalleryTab) renderWaterfall(tab, false);
+    });
 
     // Filter pill click delegation
     const filterBar = document.querySelector('.filter-bar');
     if (filterBar) {
+      filterBar.addEventListener('pointerup', (e) => {
+        const btn = e.target.closest('[data-tab]');
+        if (btn) setTimeout(() => btn.blur(), 0);
+      });
       filterBar.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-tab]');
         if (!btn) return;
@@ -342,7 +418,7 @@
         const nextCols = getTargetColumnCount(currentGalleryTab);
         if (nextCols !== lastCols) {
           lastCols = nextCols;
-          renderWaterfall(currentGalleryTab);
+          renderWaterfall(currentGalleryTab, false);
         }
       }, 100);
     }, { passive: true });

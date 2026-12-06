@@ -18,7 +18,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Technical Blog &amp; Guides | Pra - Motions</title>
+  <title>Blog | Pra - Motions</title>
   <meta name="description" content="Practical setups, automation scripts, compositing breakdowns, and workflow optimization for VFX &amp; AI artists.">
   <!-- SEO & Canonical Link -->
   <meta name="robots" content="index, follow">
@@ -27,17 +27,23 @@
   <!-- Open Graph / Social Media Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pbhat99.github.io/blog.html">
-  <meta property="og:title" content="Technical Blog &amp; Guides | Pra - Motions">
+  <meta property="og:title" content="Blog | Pra - Motions">
   <meta property="og:description" content="Practical setups, automation scripts, compositing breakdowns, and workflow optimization for VFX &amp; AI artists.">
   <meta property="og:image" content="https://pbhat99.github.io/_engine/images/logo.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://pbhat99.github.io/blog.html">
-  <meta name="twitter:title" content="Technical Blog &amp; Guides | Pra - Motions">
+  <meta name="twitter:title" content="Blog | Pra - Motions">
   <meta name="twitter:description" content="Practical setups, automation scripts, compositing breakdowns, and workflow optimization for VFX &amp; AI artists.">
   <meta name="twitter:image" content="https://pbhat99.github.io/_engine/images/logo.png">
   <link rel="icon" type="image/png" href="_engine/images/logo.png">
+  <link rel="preload" as="image" href="_engine/images/logo.png" fetchpriority="high">
+  <script>(function(){var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!('onpagereveal' in window))d.classList.add('fx-fallback-enter');try{sessionStorage.setItem('pm_visited_site','1');}catch(_){}if(/[?&](filter|category|tag|year|month)=/i.test(location.search)){d.classList.add('fx-url-pending');setTimeout(function(){d.classList.remove('fx-url-pending');},1200);}})();</script>
+  <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".nav-links > li > a, .btn-about"},"eagerness":"conservative"}],"prefetch":[{"where":{"selector_matches":".nav-links > li > a, .btn-about"},"eagerness":"moderate"}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-700.woff2" crossorigin>
   <link rel="stylesheet" href="_engine/css/fonts.css">
   <link rel="stylesheet" href="_engine/css/main.css">
   <link rel="stylesheet" href="_engine/css/components.css">
@@ -46,7 +52,7 @@
   <link rel="stylesheet" href="_engine/css/blog.css">
   <link rel="stylesheet" href="_engine/css/responsive.css">
 </head>
-<body>
+<body data-page="blog">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZLPRH6G"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -67,15 +73,30 @@
       </button>
 
       <ul class="nav-links">
+        <li class="nav-search-item" id="navSearchItem">
+          <div class="nav-search-wrap" id="navSearchWrap">
+            <button type="button" class="nav-search-btn" id="navSearchToggle" aria-label="Search site" aria-expanded="false" aria-controls="navSearchInput" title="Search site (/)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+            <input type="search" class="nav-search-input" id="navSearchInput" placeholder="Search site..." aria-label="Search across the site" autocomplete="off" spellcheck="false" tabindex="-1">
+            <button type="button" class="nav-search-clear" id="navSearchClear" aria-label="Clear search" title="Clear" hidden>&times;</button>
+          </div>
+          <div class="nav-search-dropdown" id="navSearchDropdown" role="listbox" aria-label="Quick search results" hidden></div>
+        </li>
         <li><a href="index.html">Home</a></li><li><a href="vfx.html">VFX</a></li><li><a href="ai-comfy.html">AI / Comfy</a></li><li><a href="photography.html">Photography</a></li><li><a href="about.html">About</a></li><li><a href="blog.html" class="active">Blog</a></li>
+        <li class="nav-underline" role="presentation" aria-hidden="true"></li>
       </ul>
     </div>
   </header>
+  <script>(function(){try{var d=document.documentElement,nav=document.querySelector('.nav-links'),ul=nav&&nav.querySelector('.nav-underline'),act=nav&&nav.querySelector('a.active');if(window.innerWidth>860&&getComputedStyle(d).overflowY==='hidden'){var t=document.createElement('div');t.style.cssText='position:fixed;top:-9999px;width:100px;height:100px;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:transparent transparent;visibility:hidden;';d.appendChild(t);var sbw=t.offsetWidth-t.clientWidth;t.remove();if(sbw>0)d.style.setProperty('--sb-comp',sbw+'px');}if(!nav||!ul||!act)return;d.classList.add('has-nav-underline');if(window.innerWidth>860){d.classList.add('nav-underline-instant');var nr=nav.getBoundingClientRect(),ar=act.getBoundingClientRect(),x=ar.left-nr.left,w=ar.width;if(!('onpagereveal' in window)){try{var raw=sessionStorage.getItem('pm_nav_prev');if(raw){var prev=JSON.parse(raw);if(prev&&typeof prev.x==='number'&&typeof prev.w==='number'&&prev.path!==location.pathname){ul.dataset.targetX=x.toFixed(2);ul.dataset.targetW=w.toFixed(2);x=prev.x;w=prev.w;}}}catch(_){}}ul.style.setProperty('--nav-ul-x',x.toFixed(2)+'px');ul.style.setProperty('--nav-ul-w',w.toFixed(2)+'px');ul.style.opacity=w>0?'1':'0';}}catch(_){}})();</script>
 
   <main id="main-content" class="page-main">
     <div class="container-wide">
       <div class="section-header">
-        <h1 class="section-title">Technical Blog &amp; Guides</h1>
+        <h1 class="section-title">Blog, Guides and Tools</h1>
         <p class="section-desc">Practical setups, automation scripts, compositing breakdowns, and workflow optimization for VFX &amp; AI artists.</p>
       </div>
       <div class="blog-layout">
@@ -174,7 +195,7 @@
             <div class="reader-tags" id="readerTags"></div>
           </header>
           <div class="reader-hero-image-wrap" id="readerHeroWrap">
-            <img id="readerHeroImg" src="" alt="Hero Image" class="reader-hero-img">
+            <img id="readerHeroImg" alt="Hero Image" class="reader-hero-img">
           </div>
           <div class="reader-body" id="readerBody"></div>
           <nav class="reader-footer-nav">

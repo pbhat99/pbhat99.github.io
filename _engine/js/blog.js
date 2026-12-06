@@ -27,6 +27,71 @@
       .replace(/'/g, '&#39;');
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let gridTransitionTimer = null;
+
+  function readBlogUrlState() {
+    selectedCategories.clear();
+    selectedTags.clear();
+    activeDateFilter = null;
+    clearActiveTreeSelection();
+
+    const params = new URLSearchParams(window.location.search);
+    const cats = (params.get('category') || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+    cats.forEach((c) => selectedCategories.add(c));
+
+    const tags = (params.get('tag') || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+    tags.forEach((t) => selectedTags.add(t));
+
+    const urlYear = (params.get('year') || '').trim();
+    const urlMonth = (params.get('month') || '').trim();
+    if (urlYear && urlMonth) {
+      activeDateFilter = { type: 'month', year: urlYear, month: urlMonth };
+      const monthEl = document.querySelector(`.tree-month[data-year="${urlYear}"][data-month="${urlMonth}"]`);
+      if (monthEl) monthEl.classList.add('active');
+      const yearItem = document.querySelector(`.tree-year[data-year="${urlYear}"]`);
+      if (yearItem) yearItem.classList.add('open');
+    } else if (urlYear) {
+      activeDateFilter = { type: 'year', year: urlYear };
+      const yearItem = document.querySelector(`.tree-year[data-year="${urlYear}"]`);
+      if (yearItem) {
+        yearItem.classList.add('open');
+        yearItem.classList.add('active-year');
+      }
+    }
+
+    const p = parseInt(params.get('page') || '1', 10);
+    return Number.isFinite(p) && p > 1 ? p : 1;
+  }
+
+  function syncBlogUrl() {
+    if (!window.history || !window.history.replaceState) return;
+    const url = new URL(window.location.href);
+
+    if (selectedCategories.size > 0) url.searchParams.set('category', Array.from(selectedCategories).join(','));
+    else url.searchParams.delete('category');
+
+    if (selectedTags.size > 0) url.searchParams.set('tag', Array.from(selectedTags).join(','));
+    else url.searchParams.delete('tag');
+
+    if (activeDateFilter && activeDateFilter.year) {
+      url.searchParams.set('year', activeDateFilter.year);
+      if (activeDateFilter.type === 'month' && activeDateFilter.month) {
+        url.searchParams.set('month', activeDateFilter.month);
+      } else {
+        url.searchParams.delete('month');
+      }
+    } else {
+      url.searchParams.delete('year');
+      url.searchParams.delete('month');
+    }
+
+    if (currentPage > 1) url.searchParams.set('page', String(currentPage));
+    else url.searchParams.delete('page');
+
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
   function initBlog() {
     const dataEl = document.getElementById('blogPostsData');
     if (!dataEl) return;
@@ -38,13 +103,31 @@
       return;
     }
 
-    applyFilters();
+    const restoredPage = readBlogUrlState();
+    applyFilters({ immediate: true, skipUrlSync: true, pageOverride: restoredPage });
 
     const hash = window.location.hash.replace('#', '').trim();
     if (hash) {
       const targetPost = allPosts.find((p) => p.id === hash || p.slug === hash);
       if (targetPost) openPostModal(targetPost.id);
     }
+
+    window.addEventListener('popstate', () => {
+      const pageNum = readBlogUrlState();
+      applyFilters({ immediate: true, skipUrlSync: true, pageOverride: pageNum });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const nextHash = window.location.hash.replace('#', '').trim();
+      if (!nextHash) return;
+      const targetPost = allPosts.find((p) => p.id === nextHash || p.slug === nextHash);
+      if (targetPost) openPostModal(targetPost.id);
+    });
+
+    document.addEventListener('pointerup', (e) => {
+      const pill = e.target.closest('.filter-pill, .blog-tag-pill, .blog-category-badge, .page-number-btn, .page-nav-btn');
+      if (pill) setTimeout(() => pill.blur(), 0);
+    });
 
     window.addEventListener('keydown', (e) => {
       const overlay = document.getElementById('blogReaderOverlay');
@@ -116,7 +199,7 @@
     }
   }
 
-  function renderGrid() {
+  function renderGrid(animateReveal = false) {
     const gridEl = document.getElementById('blogGrid');
     if (!gridEl) return;
 
@@ -133,7 +216,7 @@
     const startIdx = (currentPage - 1) * postsPerPage;
     const pagePosts = filteredPosts.slice(startIdx, startIdx + postsPerPage);
 
-    gridEl.innerHTML = pagePosts.map((post) => {
+    gridEl.innerHTML = pagePosts.map((post, idx) => {
       const pCat = (post.category || '').toLowerCase();
       const isCatActive = selectedCategories.has(pCat) ? 'active' : '';
       const catEsc = escapeHtml(post.category || '');
@@ -144,8 +227,11 @@
         return `<span class="blog-tag-pill ${isTagActive}" data-tag="${tEsc}" title="Filter by tag: ${tEsc}">${tEsc}</span>`;
       }).join('');
 
+      const enterClass = animateReveal ? ' is-entering' : '';
+      const enterStyle = animateReveal ? ` style="--stagger-delay: ${Math.min(idx * 35, 140)}ms;"` : '';
+
       return `
-      <article class="blog-card" data-post-id="${escapeHtml(post.id)}">
+      <article class="blog-card${enterClass}"${enterStyle} data-post-id="${escapeHtml(post.id)}">
         <div class="tile-circling-border" aria-hidden="true"></div>
         <div class="tile-inner blog-card-inner">
           <div class="blog-card-media">
@@ -210,14 +296,37 @@
     }
   };
 
+  function transitionBlogGrid({ immediate = false } = {}) {
+    const gridEl = document.getElementById('blogGrid');
+    clearTimeout(gridTransitionTimer);
+
+    const commit = (reveal) => {
+      if (gridEl) gridEl.classList.remove('is-switching');
+      renderGrid(reveal);
+      renderPagination();
+      updateFilterUI();
+    };
+
+    if (immediate || reducedMotion || !gridEl) {
+      commit(false);
+      return;
+    }
+
+    updateFilterUI();
+    gridEl.classList.add('is-switching');
+    gridTransitionTimer = setTimeout(() => {
+      requestAnimationFrame(() => commit(true));
+    }, 125);
+  }
+
   window.goToPage = function (pageNum) {
     currentPage = pageNum;
-    renderGrid();
-    renderPagination();
+    syncBlogUrl();
+    transitionBlogGrid();
     scrollToGridTop();
   };
 
-  function applyFilters() {
+  function applyFilters({ immediate = false, skipUrlSync = false, pageOverride = 1 } = {}) {
     filteredPosts = allPosts.filter((post) => {
       if (activeDateFilter) {
         const postYear = String(post.year || (post.date ? post.date.split('-')[0] : ''));
@@ -237,10 +346,10 @@
       return true;
     });
 
-    currentPage = 1;
-    renderGrid();
-    renderPagination();
-    updateFilterUI();
+    const totalPages = Math.ceil(filteredPosts.length / postsPerPage) || 1;
+    currentPage = Math.max(1, Math.min(totalPages, pageOverride || 1));
+    if (!skipUrlSync) syncBlogUrl();
+    transitionBlogGrid({ immediate });
   }
 
   function updateFilterUI() {
@@ -250,16 +359,33 @@
 
     document.querySelectorAll('.category-filter-pill').forEach((btn) => {
       const val = (btn.dataset.category || btn.textContent).trim().toLowerCase();
-      btn.classList.toggle('active', val === 'all' ? isCatAll : selectedCategories.has(val));
+      if (val === 'all') {
+        btn.textContent = isCatAll ? 'All' : 'Clear';
+        btn.classList.toggle('active', isCatAll);
+        btn.classList.toggle('is-clear', !isCatAll);
+        btn.setAttribute('aria-label', isCatAll ? 'Show all categories' : 'Clear category filters');
+      } else {
+        btn.classList.toggle('active', selectedCategories.has(val));
+      }
     });
 
     document.querySelectorAll('.tag-filter-pill').forEach((btn) => {
       const val = (btn.dataset.tag || btn.textContent).trim().toLowerCase();
-      btn.classList.toggle('active', val === 'all' ? isTagAll : selectedTags.has(val));
+      if (val === 'all') {
+        btn.textContent = isTagAll ? 'All' : 'Clear';
+        btn.classList.toggle('active', isTagAll);
+        btn.classList.toggle('is-clear', !isTagAll);
+        btn.setAttribute('aria-label', isTagAll ? 'Show all tags' : 'Clear tag filters');
+      } else {
+        btn.classList.toggle('active', selectedTags.has(val));
+      }
     });
 
     document.querySelectorAll('.date-filter-pill').forEach((btn) => {
+      btn.textContent = isDateAll ? 'All' : 'Clear';
       btn.classList.toggle('active', isDateAll);
+      btn.classList.toggle('is-clear', !isDateAll);
+      btn.setAttribute('aria-label', isDateAll ? 'Show all archive dates' : 'Clear archive date filter');
     });
 
     document.querySelectorAll('.blog-card').forEach((card) => {

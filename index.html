@@ -39,6 +39,8 @@
   <meta name="twitter:image" content="https://pbhat99.github.io/_engine/images/logo.png">
   <link rel="preload" as="image" href="pages/01_home/background_00.webp?v=1794718649" fetchpriority="high" media="(min-width: 861px)">
   <link rel="preload" as="image" href="_engine/proxies/home/background_00.webp?v=1795691983" fetchpriority="high" media="(max-width: 860px)">
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-italic-400.woff2" crossorigin>
+  <noscript><style>#home-preloader{display:none!important}.hero-name-main,.hero-designation-plain,.hero-tagline-plain,.hero-about-wrap{opacity:1!important;transform:none!important}</style></noscript>
   <!-- Structured Data (JSON-LD) for Google Rich Results -->
   <script type="application/ld+json">
   {
@@ -57,13 +59,19 @@
   }
   </script>
   <link rel="icon" type="image/png" href="_engine/images/logo.png">
+  <link rel="preload" as="image" href="_engine/images/logo.png" fetchpriority="high">
+  <script>(function(){var d=document.documentElement;var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!('onpagereveal' in window))d.classList.add('fx-fallback-enter');var fromInternal=false;try{var visited=sessionStorage.getItem('pm_visited_site')==='1';var sameRef=false;try{sameRef=!!(document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname!==location.pathname);}catch(_){}fromInternal=visited||sameRef;sessionStorage.setItem('pm_visited_site','1');}catch(_){}if(rm||fromInternal)d.classList.add('home-skip-preloader');})();</script>
+  <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".nav-links > li > a, .btn-about"},"eagerness":"conservative"}],"prefetch":[{"where":{"selector_matches":".nav-links > li > a, .btn-about"},"eagerness":"moderate"}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-700.woff2" crossorigin>
   <link rel="stylesheet" href="_engine/css/fonts.css">
   <link rel="stylesheet" href="_engine/css/main.css">
   <link rel="stylesheet" href="_engine/css/components.css">
   <link rel="stylesheet" href="_engine/css/home.css">
   <link rel="stylesheet" href="_engine/css/responsive.css">
 </head>
-<body>
+<body data-page="home">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZLPRH6G"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -83,10 +91,25 @@
       </button>
 
       <ul class="nav-links">
+        <li class="nav-search-item" id="navSearchItem">
+          <div class="nav-search-wrap" id="navSearchWrap">
+            <button type="button" class="nav-search-btn" id="navSearchToggle" aria-label="Search site" aria-expanded="false" aria-controls="navSearchInput" title="Search site (/)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+            <input type="search" class="nav-search-input" id="navSearchInput" placeholder="Search site..." aria-label="Search across the site" autocomplete="off" spellcheck="false" tabindex="-1">
+            <button type="button" class="nav-search-clear" id="navSearchClear" aria-label="Clear search" title="Clear" hidden>&times;</button>
+          </div>
+          <div class="nav-search-dropdown" id="navSearchDropdown" role="listbox" aria-label="Quick search results" hidden></div>
+        </li>
         <li><a href="index.html" class="active">Home</a></li><li><a href="vfx.html">VFX</a></li><li><a href="ai-comfy.html">AI / Comfy</a></li><li><a href="photography.html">Photography</a></li><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li>
+        <li class="nav-underline" role="presentation" aria-hidden="true"></li>
       </ul>
     </div>
   </header>
+  <script>(function(){try{var d=document.documentElement,nav=document.querySelector('.nav-links'),ul=nav&&nav.querySelector('.nav-underline'),act=nav&&nav.querySelector('a.active');if(window.innerWidth>860&&getComputedStyle(d).overflowY==='hidden'){var t=document.createElement('div');t.style.cssText='position:fixed;top:-9999px;width:100px;height:100px;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:transparent transparent;visibility:hidden;';d.appendChild(t);var sbw=t.offsetWidth-t.clientWidth;t.remove();if(sbw>0)d.style.setProperty('--sb-comp',sbw+'px');}if(!nav||!ul||!act)return;d.classList.add('has-nav-underline');if(window.innerWidth>860){d.classList.add('nav-underline-instant');var nr=nav.getBoundingClientRect(),ar=act.getBoundingClientRect(),x=ar.left-nr.left,w=ar.width;if(!('onpagereveal' in window)){try{var raw=sessionStorage.getItem('pm_nav_prev');if(raw){var prev=JSON.parse(raw);if(prev&&typeof prev.x==='number'&&typeof prev.w==='number'&&prev.path!==location.pathname){ul.dataset.targetX=x.toFixed(2);ul.dataset.targetW=w.toFixed(2);x=prev.x;w=prev.w;}}}catch(_){}}ul.style.setProperty('--nav-ul-x',x.toFixed(2)+'px');ul.style.setProperty('--nav-ul-w',w.toFixed(2)+'px');ul.style.opacity=w>0?'1':'0';}}catch(_){}})();</script>
 
   <main id="main-content" class="home-fullscreen-container">
     <div class="home-bg-slider" id="home-bg-slider" data-wipe-angle="75" data-wipe-from="75" aria-hidden="true">
@@ -117,14 +140,27 @@
     <div class="home-bg-overlay" style="opacity: 0.25;"></div>
     <canvas id="bg-canvas"></canvas>
     <div class="home-center-stage">
-      <h1 class="hero-name-main">Prasannakumar T Bhat</h1>
-      <p class="hero-designation-plain">Visual Effects Compositor</p>
-      <p class="hero-tagline-plain">"CG is not just faking, its adding beautiful layers of lie on the ugly truth."</p>
+      <div class="hero-line-mask">
+        <h1 class="hero-name-main">Prasannakumar T Bhat</h1>
+      </div>
+      <div class="hero-line-mask"><p class="hero-designation-plain">Visual Effects Compositor</p></div>
+      <div class="hero-line-mask"><p class="hero-tagline-plain">"CG is not just faking, its adding beautiful layers of lie on the ugly truth."</p></div>
       <div class="hero-about-wrap">
         <a href="about.html" class="btn-about">About</a>
       </div>
     </div>
   </main>
+  <div id="home-preloader" class="home-preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-track" role="presentation">
+        <div class="preloader-fill" id="preloader-fill"></div>
+      </div>
+      <div class="preloader-meta">
+        <span class="preloader-status">Initializing Showcase</span>
+        <span class="preloader-pct" id="preloader-pct">00%</span>
+      </div>
+    </div>
+  </div>
   <script type="module">
     import { initInteractiveBackground } from './_engine/js/interactive-bg.js';
     import { initHomeBackgroundSlider } from './_engine/js/home-bg-slider.js';
@@ -145,6 +181,86 @@
         }
       })
       .catch(() => {});
+
+    (function initHomeReveal() {
+      const preloader = document.getElementById('home-preloader');
+      const fill = document.getElementById('preloader-fill');
+      const pct = document.getElementById('preloader-pct');
+      const skipPreloader = document.documentElement.classList.contains('home-skip-preloader')
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!preloader || skipPreloader) {
+        document.body.classList.add('home-revealed');
+        if (preloader) preloader.remove();
+        return;
+      }
+
+      const startTime = performance.now();
+      const minDuration = 420;
+      const maxWait = 1400;
+      let assetsReady = false;
+      let revealed = false;
+      let currentProgress = 0;
+
+      const waitFonts = (document.fonts && document.fonts.ready)
+        ? document.fonts.ready.catch(() => {})
+        : Promise.resolve();
+
+      const firstImg = document.querySelector('.home-bg-slide[data-index="0"] .home-bg-slide-img');
+      const waitHeroImage = firstImg
+        ? (firstImg.complete
+            ? (typeof firstImg.decode === 'function' ? firstImg.decode().catch(() => {}) : Promise.resolve())
+            : new Promise((resolve) => {
+                firstImg.addEventListener('load', resolve, { once: true });
+                firstImg.addEventListener('error', resolve, { once: true });
+              }))
+        : Promise.resolve();
+
+      Promise.all([waitFonts, waitHeroImage]).then(() => {
+        assetsReady = true;
+      });
+
+      const safetyTimer = setTimeout(() => {
+        assetsReady = true;
+      }, maxWait);
+
+      function renderProgress(val) {
+        const clamped = Math.max(0, Math.min(100, Math.round(val)));
+        if (fill) fill.style.transform = `scaleX(${(clamped / 100).toFixed(4)})`;
+        if (pct) pct.textContent = `${String(clamped).padStart(2, '0')}%`;
+      }
+
+      function completeReveal() {
+        if (revealed) return;
+        revealed = true;
+        clearTimeout(safetyTimer);
+        renderProgress(100);
+        requestAnimationFrame(() => {
+          preloader.classList.add('is-closing');
+          document.body.classList.add('home-revealed');
+          setTimeout(() => {
+            if (preloader.parentNode) preloader.remove();
+          }, 700);
+        });
+      }
+
+      function tick(now) {
+        if (revealed) return;
+        const elapsed = now - startTime;
+        const target = assetsReady
+          ? Math.min(100, (elapsed / minDuration) * 100)
+          : Math.min(86, (elapsed / maxWait) * 86);
+        currentProgress += (target - currentProgress) * 0.24;
+        if (assetsReady && elapsed >= minDuration && currentProgress >= 97.5) {
+          completeReveal();
+          return;
+        }
+        renderProgress(currentProgress);
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
   </script>
 
 </body>

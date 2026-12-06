@@ -68,6 +68,32 @@ def main():
             print(f"[ERROR] {hf}: Duplicate IDs found: {dup_ids}")
             all_ok = False
 
+    # 5. Verify _engine/search-index.json covers public + hidden sections and valid local assets
+    search_index_path = os.path.join('_engine', 'search-index.json')
+    if not os.path.exists(search_index_path):
+        print(f"[ERROR] Missing generated search index: {search_index_path}")
+        all_ok = False
+    else:
+        try:
+            entries = json.loads(open(search_index_path, encoding='utf-8').read())
+            sections = {e.get('sectionKey') for e in entries}
+            for expected_hidden in ('more', 'extra'):
+                if expected_hidden not in sections:
+                    print(f"[ERROR] {search_index_path}: missing hidden page section '{expected_hidden}'")
+                    all_ok = False
+            for entry in entries:
+                for key in ('url', 'thumb', 'downloadUrl'):
+                    val = entry.get(key)
+                    if not val or is_external(val):
+                        continue
+                    clean_path = urllib.parse.unquote(val.split('#')[0].split('?')[0].strip())
+                    if clean_path and not os.path.exists(clean_path):
+                        print(f"[ERROR] {search_index_path} ({entry.get('id')}): Missing target '{clean_path}'")
+                        all_ok = False
+        except Exception as err:
+            print(f"[ERROR] {search_index_path}: Invalid JSON ({err})")
+            all_ok = False
+
     if all_ok:
         print("SUCCESS: All links, scripts, CSS, images, JSON payloads, and IDs verified!")
     else:

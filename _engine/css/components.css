@@ -12,7 +12,7 @@
 .glightbox-clean .gnext {
   width: 46px;
   height: 46px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   background-color: rgba(14, 23, 51, 0.94);
   border: 1px solid var(--accent-primary);
   color: var(--accent-primary);
@@ -110,7 +110,7 @@
   background-color: rgba(14, 23, 51, 0.94) !important;
   border: 1px solid var(--accent-primary) !important;
   color: var(--accent-primary) !important;
-  border-radius: 50% !important;
+  border-radius: var(--radius-md) !important;
   width: 46px !important;
   height: 46px !important;
   display: flex !important;
@@ -227,11 +227,13 @@ body.lightbox-active .reader-side-nav {
               background 0.25s ease;
 }
 
-.ai-workflow-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-primary);
-  background: var(--bg-card-hover);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 15px rgba(249, 134, 3, 0.15);
+@media (hover: hover) and (pointer: fine) {
+  .ai-workflow-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-primary);
+    background: var(--bg-card-hover);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 15px rgba(249, 134, 3, 0.15);
+  }
 }
 
 .ai-workflow-top {
@@ -250,7 +252,7 @@ body.lightbox-active .reader-side-nav {
   background: rgba(249, 134, 3, 0.12);
   border: 1px solid rgba(249, 134, 3, 0.3);
   padding: 3px 10px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
 }
 
 .ai-workflow-badge.badge-alt {

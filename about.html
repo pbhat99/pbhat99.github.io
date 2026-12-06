@@ -55,12 +55,18 @@
   }
   </script>
   <link rel="icon" type="image/png" href="_engine/images/logo.png">
+  <link rel="preload" as="image" href="_engine/images/logo.png" fetchpriority="high">
+  <script>(function(){var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!('onpagereveal' in window))d.classList.add('fx-fallback-enter');try{sessionStorage.setItem('pm_visited_site','1');}catch(_){}if(/[?&](filter|category|tag|year|month)=/i.test(location.search)){d.classList.add('fx-url-pending');setTimeout(function(){d.classList.remove('fx-url-pending');},1200);}})();</script>
+  <script type="speculationrules">{"prerender":[{"where":{"selector_matches":".nav-links > li > a, .btn-about"},"eagerness":"conservative"}],"prefetch":[{"where":{"selector_matches":".nav-links > li > a, .btn-about"},"eagerness":"moderate"}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="_engine/fonts/ubuntu-normal-700.woff2" crossorigin>
   <link rel="stylesheet" href="_engine/css/fonts.css">
   <link rel="stylesheet" href="_engine/css/main.css">
   <link rel="stylesheet" href="_engine/css/components.css">
   <link rel="stylesheet" href="_engine/css/responsive.css">
 </head>
-<body>
+<body data-page="about">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZLPRH6G"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -81,10 +87,25 @@
       </button>
 
       <ul class="nav-links">
+        <li class="nav-search-item" id="navSearchItem">
+          <div class="nav-search-wrap" id="navSearchWrap">
+            <button type="button" class="nav-search-btn" id="navSearchToggle" aria-label="Search site" aria-expanded="false" aria-controls="navSearchInput" title="Search site (/)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+            <input type="search" class="nav-search-input" id="navSearchInput" placeholder="Search site..." aria-label="Search across the site" autocomplete="off" spellcheck="false" tabindex="-1">
+            <button type="button" class="nav-search-clear" id="navSearchClear" aria-label="Clear search" title="Clear" hidden>&times;</button>
+          </div>
+          <div class="nav-search-dropdown" id="navSearchDropdown" role="listbox" aria-label="Quick search results" hidden></div>
+        </li>
         <li><a href="index.html">Home</a></li><li><a href="vfx.html">VFX</a></li><li><a href="ai-comfy.html">AI / Comfy</a></li><li><a href="photography.html">Photography</a></li><li><a href="about.html" class="active">About</a></li><li><a href="blog.html">Blog</a></li>
+        <li class="nav-underline" role="presentation" aria-hidden="true"></li>
       </ul>
     </div>
   </header>
+  <script>(function(){try{var d=document.documentElement,nav=document.querySelector('.nav-links'),ul=nav&&nav.querySelector('.nav-underline'),act=nav&&nav.querySelector('a.active');if(window.innerWidth>860&&getComputedStyle(d).overflowY==='hidden'){var t=document.createElement('div');t.style.cssText='position:fixed;top:-9999px;width:100px;height:100px;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:transparent transparent;visibility:hidden;';d.appendChild(t);var sbw=t.offsetWidth-t.clientWidth;t.remove();if(sbw>0)d.style.setProperty('--sb-comp',sbw+'px');}if(!nav||!ul||!act)return;d.classList.add('has-nav-underline');if(window.innerWidth>860){d.classList.add('nav-underline-instant');var nr=nav.getBoundingClientRect(),ar=act.getBoundingClientRect(),x=ar.left-nr.left,w=ar.width;if(!('onpagereveal' in window)){try{var raw=sessionStorage.getItem('pm_nav_prev');if(raw){var prev=JSON.parse(raw);if(prev&&typeof prev.x==='number'&&typeof prev.w==='number'&&prev.path!==location.pathname){ul.dataset.targetX=x.toFixed(2);ul.dataset.targetW=w.toFixed(2);x=prev.x;w=prev.w;}}}catch(_){}}ul.style.setProperty('--nav-ul-x',x.toFixed(2)+'px');ul.style.setProperty('--nav-ul-w',w.toFixed(2)+'px');ul.style.opacity=w>0?'1':'0';}}catch(_){}})();</script>
 
   <main id="main-content" class="page-main">
     <div class="container-wide">
@@ -98,13 +119,13 @@
           </div>
         </div>
 
-        <div class="about-bio-col" style="--info-bg: rgba(19, 30, 66, 0.75);">
+        <div id="about-profile" class="about-bio-col" style="--info-bg: rgba(19, 30, 66, 0.75);">
           <div class="about-bio-top">
             <h1 class="about-name">Prasannakumar T Bhat</h1>
             <div class="about-role-strip">Visual Effects Compositor</div>
             <div class="about-paragraphs"><p>For <strong>11+ years</strong>, I've been weaving magic with pixels in the world of visual effects. It's thrilling to take raw footage, images, and 3D elements, and mold them into the final image that graces the big screen or TV. Seeing my work come to life is an unparalleled reward!</p>
 <p>I'm a relentless explorer, always pushing the boundaries of what's possible with the latest software in <strong>feature films, commercials, and TV projects</strong>.</p>
-<p>My passion for innovation extends beyond the screen. In my spare time, I delve into research, <strong>crafting tools and automating tasks with scripts</strong>. With deep expertise in compositing, I'm currently bringing my vision to life as a <strong>Compositing Artist at DNEG</strong>.</p></div>
+<p>My passion for innovation extends beyond the screen. In my spare time, I delve into research, <strong>crafting tools and automating tasks with scripts</strong>. With deep expertise in compositing, I'm currently bringing my vision to life as a <strong>Compositing Artist at ARC Creative</strong>.</p></div>
           </div>
           <div class="about-bio-bottom">
             <div class="about-social-row">
@@ -146,14 +167,14 @@
         </div>
       </div>
       
-      <section class="about-video-card" style="--info-bg: rgba(19, 30, 66, 0.75);">
-        <div class="about-video-header"><h2 class="about-video-heading">Showreel</h2></div>
+      <section id="about-showreel" class="about-video-card" style="--info-bg: rgba(19, 30, 66, 0.75);">
+        <div class="about-video-header"><h2 class="about-video-heading">Showreel 2026</h2></div>
         <div class="about-video-container">
-          <iframe src="https://player.vimeo.com/video/662339422?title=0&amp;byline=0&amp;portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Showreel - Prasannakumar T Bhat"></iframe>
+          <iframe src="https://player.vimeo.com/video/662339422?title=0&amp;byline=0&amp;portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Showreel 2026 - Prasannakumar T Bhat"></iframe>
         </div>
       </section>
       
-      <section class="known-tools-section">
+      <section id="about-tools" class="known-tools-section">
         <div class="known-tools-strip" style="--tool-count: 6; --tool-gap: clamp(16px, 2.2vw, 26px); --tool-pad: 9px;">
           
           <div class="known-tool-card" title="Nuke">
@@ -186,7 +207,7 @@
         <div class="contact-content-grid">
           <div class="contact-info-col">
             <h2 class="contact-heading">Contact Information</h2>
-            <div class="contact-lines-list"><div class="contact-line-item"><span class="contact-line-label">Phone:</span><span class="contact-line-val"><strong>+91 9449267068</strong></span></div><div class="contact-line-item"><span class="contact-line-label">Email:</span><span class="contact-line-val"><a href="mailto:pbhat99@gmail.com" target="_blank" rel="noopener noreferrer">pbhat99@gmail.com</a></span></div><div class="contact-line-item"><span class="contact-line-label">GitHub:</span><span class="contact-line-val"><a href="https://github.com/pbhat99" target="_blank" rel="noopener noreferrer">github.com/pbhat99</a></span></div><div class="contact-line-item"><span class="contact-line-label">Location:</span><span class="contact-line-val">Bangalore, Karnataka, India - 581337</span></div><div class="contact-line-item"><span class="contact-line-label">Availability:</span><span class="contact-line-val">Open for Feature Film &amp; Studio Compositing Roles</span></div></div>
+            <div class="contact-lines-list"><div class="contact-line-item"><span class="contact-line-label">Phone / Whatsapp:</span><span class="contact-line-val"><a href="https://wa.me/919449267068" target="_blank" rel="noopener noreferrer">+91 9449267068</a></span></div><div class="contact-line-item"><span class="contact-line-label">Email:</span><span class="contact-line-val"><a href="mailto:pbhat99@gmail.com" target="_blank" rel="noopener noreferrer">pbhat99@gmail.com</a></span></div><div class="contact-line-item"><span class="contact-line-label">GitHub:</span><span class="contact-line-val"><a href="https://github.com/pbhat99" target="_blank" rel="noopener noreferrer">github.com/pbhat99</a></span></div><div class="contact-line-item"><span class="contact-line-label">Location:</span><span class="contact-line-val">Bangalore, Karnataka, India - 581049</span></div></div>
           </div>
           <div class="contact-image-wrap">
             <img src="pages/05_about/contact.webp" alt="Contact Visual" class="contact-img" loading="lazy" decoding="async">
