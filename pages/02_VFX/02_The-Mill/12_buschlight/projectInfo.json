@@ -1,0 +1,11 @@
+{
+  "title": "Buschlight",
+  "description": "Visual effects compositing and shot integration for Buschlight.",
+  "category": "commercials",
+  "year": "2023",
+  "tags": [
+    "Nuke",
+    "Maya"
+  ],
+  "orientation": "horizontal"
+}

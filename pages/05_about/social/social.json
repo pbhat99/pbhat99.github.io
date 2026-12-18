@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Whatsapp",
+    "image": "whatsapp.webp",
+    "link": "https://wa.me/+919449267068"
+  },
+  {
+    "name": "Gmail",
+    "image": "gmail.webp",
+    "link": "mailto:pbhat99@gmail.com"
+  },
+  {
+    "name": "LinkedIn",
+    "image": "linkedin.webp",
+    "link": "https://www.linkedin.com/in/pbhat99"
+  },
+  {
+    "name": "GitHub",
+    "image": "github.webp",
+    "link": "https://github.com/pbhat99"
+  },
+  {
+    "name": "Vimeo",
+    "image": "vimeo.webp",
+    "link": "https://vimeo.com/835414002"
+  },
+  {
+    "name": "youtube",
+    "image": "youtube.webp",
+    "link": "https://www.youtube.com/@pbhat99"
+  },
+  {
+    "name": "IMDb",
+    "image": "imdb.webp",
+    "link": "https://www.imdb.com/name/nm9329447/"
+  },
+  {
+    "name": "ArtStation",
+    "image": "artstation.webp",
+    "link": "https://www.artstation.com"
+  },
+  {
+    "name": "Instagram",
+    "image": "instagram.webp",
+    "link": "https://www.instagram.com/prasannakumar_t_bhat"
+  },
+  {
+    "name": "Facebook",
+    "image": "facebook.webp",
+    "link": "https://www.facebook.com/pbhat99/"
+  }
+]

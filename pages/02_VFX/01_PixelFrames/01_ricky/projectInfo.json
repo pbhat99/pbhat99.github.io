@@ -1,0 +1,14 @@
+{
+  "title": "Ricky",
+  "description": "Compositing, Match move, roto, prep and cleanup, motion graphics, modeling and lighting, etc",
+  "category": "films",
+  "year": "2015",
+  "tags": [
+    "Nuke",
+    "Maya",
+    "After effects", 
+    "Mocha", 
+    "PFTrack"
+  ],
+  "orientation": "horizontal"
+}

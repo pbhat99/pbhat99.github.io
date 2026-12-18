@@ -1,0 +1,11 @@
+{
+  "title": "Bengaluru Underworld",
+  "description": "Visual effects compositing, clean plate reconstruction, and integration for Bengaluru Underworld.",
+  "category": "films",
+  "year": "2015",
+  "tags": [
+    "Nuke",
+    "Maya"
+  ],
+  "orientation": "horizontal"
+}

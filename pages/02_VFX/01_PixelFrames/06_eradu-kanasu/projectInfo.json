@@ -1,0 +1,11 @@
+{
+  "title": "Eradu Kanasu",
+  "description": "Visual effects compositing, clean plate reconstruction, and integration for Eradu Kanasu.",
+  "category": "films",
+  "year": "2016",
+  "tags": [
+    "Nuke",
+    "Maya"
+  ],
+  "orientation": "horizontal"
+}

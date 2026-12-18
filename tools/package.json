@@ -1,0 +1,19 @@
+{
+  "name": "pbhat99-portfolio",
+  "version": "1.0.0",
+  "description": "High-performance VFX & AI Portfolio for pbhat99.github.io",
+  "scripts": {
+    "dev": "py watcher.py",
+    "watch": "py watcher.py",
+    "build": "py build.py",
+    "start": "py watcher.py"
+  },
+  "keywords": [
+    "vfx",
+    "portfolio",
+    "pbhat99",
+    "comfyui"
+  ],
+  "author": "Prasannakumar T Bhat (pbhat99)",
+  "license": "MIT"
+}

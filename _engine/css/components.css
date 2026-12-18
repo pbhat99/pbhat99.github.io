@@ -1,0 +1,318 @@
+/* ==========================================================================
+   SHARED FLOATING ICON CONTROLS & OVERLAYS (Back-to-Top, Viewers, GLightbox)
+   ========================================================================== */
+.back-to-top,
+.reader-floating-close,
+.reader-side-nav,
+.reader-back-to-top,
+.viewer-close-btn,
+.viewer-side-arrow,
+.glightbox-clean .gclose,
+.glightbox-clean .gprev,
+.glightbox-clean .gnext {
+  width: 46px;
+  height: 46px;
+  --snip: 10px;
+  --snip-bw: 1.5px;
+  --snip-border: var(--accent-primary);
+  background-color: rgba(14, 23, 51, 0.94);
+  border: none;
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 12px rgba(249, 134, 3, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.25s ease,
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top:hover,
+  .reader-floating-close:hover,
+  .reader-side-nav:hover,
+  .reader-back-to-top:hover,
+  .viewer-close-btn:hover,
+  .viewer-side-arrow:hover,
+  .glightbox-clean .gclose:hover,
+  .glightbox-clean .gprev:hover,
+  .glightbox-clean .gnext:hover {
+    background-color: var(--accent-primary);
+    --snip-border: #ffffff;
+    color: #ffffff;
+    box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.24);
+  }
+}
+
+.back-to-top:active,
+.reader-floating-close:active,
+.reader-side-nav:active,
+.reader-back-to-top:active,
+.viewer-close-btn:active,
+.viewer-side-arrow:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   GLIGHTBOX THEME OVERRIDES
+   ========================================================================== */
+.goverlay {
+  background: rgba(8, 14, 32, 0.96) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+
+/* Eliminate GLightbox default white caption bar */
+.gslide-description,
+.gdesc-inner,
+.gslide-inline,
+.ginlined-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.gslide-description:empty,
+.gdesc-inner:empty {
+  display: none !important;
+}
+
+.gslide-title {
+  position: relative !important;
+  color: #ffffff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  margin: 0 !important;
+  background: rgba(14, 23, 51, 0.85) !important;
+  border: none !important;
+  --snip: var(--snip-sm);
+  --snip-border: rgba(249, 134, 3, 0.35);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--snip, var(--snip-sm))) 0,
+    100% var(--snip, var(--snip-sm)),
+    100% 100%,
+    var(--snip, var(--snip-sm)) 100%,
+    0 calc(100% - var(--snip, var(--snip-sm)))
+  ) !important;
+  padding: 7px 15px !important;
+  display: inline-block !important;
+}
+
+.gslide-desc {
+  color: var(--text-muted) !important;
+  font-size: 0.85rem !important;
+  text-align: center !important;
+  margin: 4px 0 0 !important;
+}
+
+.glightbox-clean .gclose,
+.glightbox-clean .gprev,
+.glightbox-clean .gnext {
+  background-color: rgba(14, 23, 51, 0.94) !important;
+  border: none !important;
+  color: var(--accent-primary) !important;
+  border-radius: 0 !important;
+  --snip: 10px;
+  --snip-bw: 1.5px;
+  --snip-border: var(--accent-primary);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--snip, var(--snip-sm))) 0,
+    100% var(--snip, var(--snip-sm)),
+    100% 100%,
+    var(--snip, var(--snip-sm)) 100%,
+    0 calc(100% - var(--snip, var(--snip-sm)))
+  ) !important;
+  width: 46px !important;
+  height: 46px !important;
+  display: flex !important;
+}
+
+.glightbox-clean .gclose:hover,
+.glightbox-clean .gprev:hover,
+.glightbox-clean .gnext:hover {
+  background-color: var(--accent-primary) !important;
+  --snip-border: #ffffff !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+.glightbox-clean .gprev {
+  left: 24px !important;
+}
+
+.glightbox-clean .gnext {
+  right: 24px !important;
+}
+
+.glightbox-clean .gclose {
+  top: 24px !important;
+  right: 24px !important;
+}
+
+/* Hide blog reader controls while GLightbox is active */
+body.lightbox-active .reader-floating-close,
+body.lightbox-active .reader-back-to-top,
+body.lightbox-active .reader-side-nav {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* ==========================================================================
+   AI / COMFYUI PIPELINE CARDS
+   ========================================================================== */
+.ai-graph-card {
+  position: relative;
+  background: var(--bg-surface);
+  --snip: var(--snip-card-lg);
+  --snip-border: var(--border-subtle);
+  padding: clamp(20px, 4vw, 36px);
+  margin-bottom: var(--section-gap);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ai-graph-header {
+  margin-bottom: 20px;
+}
+
+.ai-graph-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ai-graph-title {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-block: 4px;
+}
+
+.ai-graph-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.ai-graph-media {
+  --snip: var(--snip-tile);
+  overflow: hidden;
+  background: #000;
+}
+
+.ai-graph-img {
+  width: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.ai-section-heading {
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 24px;
+}
+
+.ai-workflows-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 28px;
+}
+
+.ai-workflow-card {
+  position: relative;
+  background: var(--bg-surface);
+  --snip: var(--snip-card-lg);
+  --snip-border: rgba(255, 255, 255, 0.08);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              background 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ai-workflow-card:hover {
+    transform: translateY(-3px);
+    --snip-border: var(--accent-primary);
+    background: var(--bg-card-hover);
+    box-shadow: inset 0 0 22px rgba(249, 134, 3, 0.16);
+  }
+}
+
+.ai-workflow-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.ai-workflow-badge {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: rgba(249, 134, 3, 0.12);
+  --snip: var(--snip-sm);
+  --snip-border: rgba(249, 134, 3, 0.35);
+  padding: 4px 11px;
+}
+
+.ai-workflow-badge.badge-alt {
+  color: var(--accent-hover);
+  background: rgba(255, 155, 38, 0.12);
+  --snip-border: rgba(255, 155, 38, 0.4);
+}
+
+.ai-workflow-stack {
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+}
+
+.ai-workflow-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ai-workflow-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.ai-workflow-io {
+  background: var(--bg-secondary);
+  --snip: var(--snip-sm);
+  padding: 12px;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.ai-workflow-btn {
+  font-size: 0.82rem;
+  padding: 8px 16px;
+  align-self: flex-start;
+}

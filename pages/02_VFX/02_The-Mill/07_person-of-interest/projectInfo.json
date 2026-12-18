@@ -1,0 +1,11 @@
+{
+  "title": "Person Of Interest",
+  "description": "Visual effects compositing and shot integration for Person Of Interest.",
+  "category": "commercials",
+  "year": "2023",
+  "tags": [
+    "Nuke",
+    "Maya"
+  ],
+  "orientation": "horizontal"
+}

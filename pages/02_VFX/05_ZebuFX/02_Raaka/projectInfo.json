@@ -1,0 +1,15 @@
+{
+  "title": "Raaka",
+  "description": "workflow setup and teaser shot compositing work",
+  "category": "Films",
+  "year": "2026",
+  "link": "",
+  "tags": [
+    "Nuke",
+    "Mocha",
+    "Blender",
+    "ComfyUI",
+    "Other"
+  ],
+  "orientation": "Vertical"
+}
